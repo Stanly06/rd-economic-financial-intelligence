@@ -134,9 +134,13 @@ La web y los gráficos usan los colores de la bandera dominicana y las medallas 
 | Descubrimiento y perfilado de datos | Completo para las seis fuentes |
 | Ingesta Bronce / Plata / Oro y Jobs | Completa: descarga automática, Auto Loader, un Job semanal de Lakeflow (26 tareas) |
 | Plataforma web (ES/EN) e informe de Power BI | Completos: en vivo en GitHub Pages, actualizada cada semana por GitHub Actions; informe de Power BI con 7 páginas |
-| Arquitectura de la solución | En curso: diagrama (ES/EN) y ADR de almacenamiento y gobierno publicados |
-| Diccionario de datos, mapeo origen-destino, modelo de datos y contratos de calidad | Planificado (las reglas ya se aplican en los pipelines) |
-| Analítica en Databricks SQL y panel | Planificado |
+| Analítica en SQL y Python | Completa: [17 preguntas de negocio en SQL](sql/analytics/README.md), las mismas en pandas y PySpark, ejercicios de pandas y un modelo básico de aprendizaje automático |
+| Fuente adicional de combustibles | Completa: los avisos semanales del MICM (PDF) añaden las semanas que el archivo de datos abiertos aún no tiene |
+| Frescura de los datos en la web | Completa: cada indicador muestra la fecha del último dato publicado por su fuente |
+| README y documentación en español e inglés | Completos: README en ambos idiomas, banner, diagrama de arquitectura y detalle técnico |
+| Arquitectura de la solución | Casi completa: diagrama (ES/EN) publicado; el ADR de almacenamiento y gobierno aún figura como "propuesto" y falta actualizarlo a lo implementado |
+| Diccionario de datos, mapeo origen-destino, modelo de datos y contratos de calidad | Parcial: las reglas de calidad ya se aplican en los pipelines y varias tablas Plata ya llevan comentarios en Unity Catalog; falta el documento formal |
+| Panel nativo en Databricks (AI/BI) | Planificado |
 | Video del proyecto | Completo: [recorrido completo en YouTube](https://youtu.be/-aDD3cYoCOU) |
 
 **Principio:** primero el negocio, luego los datos, después la arquitectura y por último la implementación. Los pipelines se diseñan sobre datos validados, no sobre suposiciones.

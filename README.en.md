@@ -134,9 +134,13 @@ The web platform and charts use the colors of the Dominican flag and the medals 
 | Data discovery & profiling | Complete for the six sources |
 | Bronze / Silver / Gold pipelines + Jobs | Complete: automatic download, Auto Loader, one weekly Lakeflow Job (26 tasks) |
 | Web platform (ES/EN) and Power BI report | Complete: live on GitHub Pages, refreshed weekly by GitHub Actions; Power BI report with 7 pages |
-| Solution architecture | In progress: diagram (EN/ES) and storage & governance ADR published |
-| Data dictionary, source-to-target mapping, data model, data-quality contracts | Planned (rules already enforced in the pipelines) |
-| Databricks SQL analytics and dashboard | Planned |
+| SQL and Python analytics | Complete: [17 business questions in SQL](sql/analytics/README.md), the same in pandas and PySpark, pandas exercises and a basic machine-learning model |
+| Additional fuel source | Complete: the weekly MICM notices (PDF) add the weeks the open-data file does not have yet |
+| Data freshness on the web | Complete: each indicator shows the date of the latest data its source published |
+| README and documentation in Spanish and English | Complete: README in both languages, banner, architecture diagram and technical detail |
+| Solution architecture | Nearly complete: diagram (EN/ES) published; the storage & governance ADR is still marked "proposed" and needs updating to what was implemented |
+| Data dictionary, source-to-target mapping, data model, data-quality contracts | Partial: rules are already enforced in the pipelines and several Silver tables already carry Unity Catalog comments; the formal document is missing |
+| Native Databricks (AI/BI) dashboard | Planned |
 | Project video | Complete: [full walkthrough on YouTube](https://youtu.be/-aDD3cYoCOU) |
 
 **Principle:** business first, data second, architecture third, implementation fourth. Pipelines are designed around validated data, not assumptions.
