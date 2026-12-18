@@ -60,7 +60,7 @@ Los datos económicos dominicanos (inflación, tipo de cambio, combustibles, pre
 ## Arquitectura
 
 <p align="center">
-  <img src="docs/images/architecture_flow_es.svg" alt="Arquitectura: fuentes oficiales, descarga automática, Lakehouse Databricks (Bronce, Plata, Oro) y publicación" width="100%">
+  <img src="docs/architecture/architecture_es.png" alt="Arquitectura de la plataforma: fuentes oficiales, descarga automática, Lakehouse Databricks (Bronce, Plata, Oro) y publicación" width="100%">
 </p>
 
 1. **Fuentes oficiales.** Cinco instituciones dominicanas publican los datos: el Banco Central (tipo de cambio diario, IPC mensual y canasta familiar), el MICM (combustibles semanales), Pro Consumidor (precios de productos básicos), el Ministerio de Energía y Minas (informe mensual de las distribuidoras) y el Ministerio de Agricultura (precios semanales mayoristas y minoristas). La mayoría de los archivos llega por la API CKAN de datos.gob.do; el resto, desde la URL oficial de cada institución.
@@ -68,15 +68,7 @@ Los datos económicos dominicanos (inflación, tipo de cambio, combustibles, pre
 3. **Lakehouse de Databricks.** Auto Loader toma solo los archivos nuevos. **Bronce** guarda las filas crudas con linaje de archivo, hash y lote; **Plata** las tipa y valida, y envía los fallos a una tabla de rechazos auditada; **Oro** contiene los KPI de negocio en siete familias. Cada carga concilia Bronce = Plata + rechazados + reemplazados. El código está en PySpark y SQL, versionado en GitHub y ejecutado desde una carpeta Git de Databricks.
 4. **Publicación y consumo.** La última tarea exporta los KPI Oro a JSON. Un flujo de GitHub Actions lo descarga, lo valida y publica la plataforma web bilingüe (ES/EN) en GitHub Pages. Las mismas tablas Oro alimentan el panel de Power BI (modo Importar).
 
-<details>
-<summary><b>Ver el diagrama detallado</b></summary>
-<br>
-
-![Arquitectura detallada de la plataforma](docs/architecture/architecture_es.png)
-
 Fuentes editables: [español](docs/architecture/architecture_es.drawio) e [inglés](docs/architecture/architecture_en.drawio) (se abren en [diagrams.net](https://app.diagrams.net)). Decisión de diseño: [ADR de almacenamiento y gobierno](docs/architecture/01_ADR_Almacenamiento_y_Gobierno.md).
-
-</details>
 
 **Orquestación.** Un solo Job de Lakeflow, `rd_economic_medallion_pipeline`, ejecuta 26 tareas en seis cadenas paralelas cada lunes a las 7:07 a. m. (America/Santo_Domingo), con reintentos y alerta por correo si algo falla. Detalles en el [detalle técnico](docs/05_Detalle_Tecnico.md).
 
@@ -116,14 +108,6 @@ La plataforma solo incluye datos dominicanos. Los datos internacionales se admit
 2. Mira el **[video](https://youtu.be/-aDD3cYoCOU)** para ver la plataforma etapa por etapa. Capítulos: [plataforma](https://youtu.be/-aDD3cYoCOU) · [arquitectura](https://youtu.be/-aDD3cYoCOU?t=45) · [fuentes oficiales](https://youtu.be/-aDD3cYoCOU?t=292) · [ingesta](https://youtu.be/-aDD3cYoCOU?t=591) · [lakehouse en Databricks](https://youtu.be/-aDD3cYoCOU?t=870) · [web y Power BI](https://youtu.be/-aDD3cYoCOU?t=1099) · [orquestación y fallos](https://youtu.be/-aDD3cYoCOU?t=1367) · [lecciones aprendidas](https://youtu.be/-aDD3cYoCOU?t=1593).
 3. Lee el **[detalle técnico](docs/05_Detalle_Tecnico.md)** para ver cada notebook, sus tablas y sus cifras de calidad.
 4. Para aprender a leer los datos, empieza por la **[analítica en SQL](sql/analytics/README.md)** y su [notebook](src/analytics/09_SQL_Analytics.ipynb).
-
-## Paleta de colores
-
-La web y los gráficos usan los colores de la bandera dominicana y las medallas de las capas Medallion: bronce para los datos crudos, plata para los validados y oro para los KPI.
-
-<p align="center">
-  <img src="docs/images/palette.svg" alt="Paleta: azul bandera, rojo bandera, verde azulado, dorado, bronce y plata" width="100%">
-</p>
 
 ## Hoja de ruta
 

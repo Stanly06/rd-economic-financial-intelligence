@@ -60,7 +60,7 @@ Dominican economic data (inflation, exchange rate, fuel, consumer and agricultur
 ## Architecture
 
 <p align="center">
-  <img src="docs/images/architecture_flow_en.svg" alt="Architecture: official sources, automatic download, Databricks Lakehouse (Bronze, Silver, Gold) and publishing" width="100%">
+  <img src="docs/architecture/architecture_en.png" alt="Platform architecture: official sources, automatic download, Databricks Lakehouse (Bronze, Silver, Gold) and publishing" width="100%">
 </p>
 
 1. **Official sources.** Five Dominican institutions publish the data: the Central Bank (daily exchange rate, monthly CPI and family basket), MICM (weekly fuel prices), Pro Consumidor (basic goods prices), the Ministry of Energy and Mines (monthly distributor report) and the Ministry of Agriculture (weekly wholesale and retail prices). Most files come through the datos.gob.do CKAN API; the rest from each institution's official URL.
@@ -68,15 +68,7 @@ Dominican economic data (inflation, exchange rate, fuel, consumer and agricultur
 3. **Databricks Lakehouse.** Auto Loader picks up only new files. **Bronze** keeps the raw rows with file, hash and batch lineage; **Silver** types and validates them and sends failures to an audited rejects table; **Gold** holds the business KPIs in seven families. Every load reconciles Bronze = Silver + rejected + superseded. Code is written in PySpark and SQL, versioned in GitHub and run from a Databricks Git folder.
 4. **Publishing and consumption.** The last task exports the Gold KPIs to JSON. A GitHub Actions workflow downloads it, validates it and publishes the bilingual web platform (ES/EN) on GitHub Pages. The same Gold tables feed the Power BI dashboard (Import mode).
 
-<details>
-<summary><b>See the detailed diagram</b></summary>
-<br>
-
-![Detailed platform architecture](docs/architecture/architecture_en.png)
-
 Editable sources: [English](docs/architecture/architecture_en.drawio) and [Spanish](docs/architecture/architecture_es.drawio) (open them in [diagrams.net](https://app.diagrams.net)). Design decision: [Storage & Governance ADR](docs/architecture/01_Storage_and_Governance_ADR.md).
-
-</details>
 
 **Orchestration.** One Lakeflow Job, `rd_economic_medallion_pipeline`, runs 26 tasks in six parallel chains every Monday at 7:07 a.m. (America/Santo_Domingo), with retries and an email alert on failure. Details in the [technical detail](docs/05_Technical_Detail.en.md).
 
@@ -116,14 +108,6 @@ The platform only includes Dominican data. International data is allowed only as
 2. Watch the **[video](https://youtu.be/-aDD3cYoCOU)** (Spanish) to see the platform stage by stage. Chapters: [platform](https://youtu.be/-aDD3cYoCOU) · [architecture](https://youtu.be/-aDD3cYoCOU?t=45) · [official sources](https://youtu.be/-aDD3cYoCOU?t=292) · [ingestion](https://youtu.be/-aDD3cYoCOU?t=591) · [Databricks lakehouse](https://youtu.be/-aDD3cYoCOU?t=870) · [web and Power BI](https://youtu.be/-aDD3cYoCOU?t=1099) · [orchestration and failures](https://youtu.be/-aDD3cYoCOU?t=1367) · [lessons learned](https://youtu.be/-aDD3cYoCOU?t=1593).
 3. Read the **[technical detail](docs/05_Technical_Detail.en.md)** to see each notebook, its tables and its quality figures.
 4. To learn how to read the data, start with the **[SQL analytics](sql/analytics/README.md)** (Spanish) and its [notebook](src/analytics/09_SQL_Analytics.ipynb).
-
-## Color palette
-
-The web platform and charts use the colors of the Dominican flag and the medals of the Medallion layers: bronze for raw data, silver for validated data and gold for KPIs.
-
-<p align="center">
-  <img src="docs/images/palette.svg" alt="Palette: flag blue, flag red, teal, gold, bronze and silver" width="100%">
-</p>
 
 ## Roadmap
 
