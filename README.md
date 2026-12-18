@@ -47,6 +47,16 @@ Los datos económicos dominicanos (inflación, tipo de cambio, combustibles, pre
 | **Conciliación completa** | KPI de tipo de cambio (2,506 de 2,506 días) y de inflación (5,550/5,550 variaciones mensuales y 808/808 de 12 meses y acumuladas) frente a lo que publica el BCRD |
 | **7** páginas de Power BI + web ES/EN | Los mismos KPI Oro alimentan ambos |
 
+## Así se ve la plataforma
+
+<p align="center">
+  <a href="https://stanly06.github.io/rd-intelligence/">
+    <img src="docs/images/web_platform.jpg" alt="Plataforma web: resumen económico con inflación, tipo de cambio, canasta familiar, combustibles y precios agrícolas" width="100%">
+  </a>
+  <br>
+  <i>Resumen económico de la <a href="https://stanly06.github.io/rd-intelligence/">plataforma web</a>: cada indicador muestra su fuente y la fecha del último dato publicado.</i>
+</p>
+
 ## Arquitectura
 
 <p align="center">

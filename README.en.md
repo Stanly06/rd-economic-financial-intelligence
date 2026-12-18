@@ -47,6 +47,16 @@ Dominican economic data (inflation, exchange rate, fuel, consumer and agricultur
 | **Full reconciliation** | Exchange-rate KPIs (2,506 of 2,506 days) and inflation KPIs (5,550/5,550 monthly and 808/808 12-month and year-to-date changes) against what the BCRD publishes |
 | **7** Power BI pages + ES/EN web | The same Gold KPIs feed both |
 
+## What the platform looks like
+
+<p align="center">
+  <a href="https://stanly06.github.io/rd-intelligence/">
+    <img src="docs/images/web_platform.jpg" alt="Web platform: economic overview with inflation, exchange rate, family basket, fuel and agricultural prices" width="100%">
+  </a>
+  <br>
+  <i>Economic overview of the <a href="https://stanly06.github.io/rd-intelligence/">web platform</a>: each indicator shows its source and the date of the latest published data.</i>
+</p>
+
 ## Architecture
 
 <p align="center">
