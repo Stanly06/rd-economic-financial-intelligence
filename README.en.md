@@ -138,7 +138,7 @@ The web platform and charts use the colors of the Dominican flag and the medals 
 | Additional fuel source | Complete: the weekly MICM notices (PDF) add the weeks the open-data file does not have yet |
 | Data freshness on the web | Complete: each indicator shows the date of the latest data its source published |
 | README and documentation in Spanish and English | Complete: README in both languages, banner, architecture diagram and technical detail |
-| Solution architecture | Nearly complete: diagram (EN/ES) published; the storage & governance ADR is still marked "proposed" and needs updating to what was implemented |
+| Solution architecture | Complete: diagram (EN/ES) and [storage & governance ADR](docs/architecture/01_Storage_and_Governance_ADR.md) updated to what was implemented (v2.0) |
 | Data dictionary, source-to-target mapping, data model, data-quality contracts | Partial: rules are already enforced in the pipelines and several Silver tables already carry Unity Catalog comments; the formal document is missing |
 | Native Databricks (AI/BI) dashboard | Planned |
 | Project video | Complete: [full walkthrough on YouTube](https://youtu.be/-aDD3cYoCOU) |

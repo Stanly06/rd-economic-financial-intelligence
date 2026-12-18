@@ -7,7 +7,7 @@
 - [Acta del proyecto](02_Project_Charter.md)
 - [Preguntas de negocio y catálogo de KPI](03_Business_Questions_KPI_Catalog.md)
 - [Evaluación de las fuentes de datos](04_Data_Source_Assessment.md)
-- [ADR de almacenamiento y gobierno](architecture/01_Storage_and_Governance_ADR.md) (propuesto)
+- [ADR de almacenamiento y gobierno](architecture/01_ADR_Almacenamiento_y_Gobierno.md) (v2.0, implementado)
 
 **Perfilado de datos** (en [`profiling/`](../profiling/))
 - [Precios de combustibles del MICM](../profiling/micm/README.md)

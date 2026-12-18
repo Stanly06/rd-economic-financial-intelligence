@@ -74,7 +74,7 @@ Los datos económicos dominicanos (inflación, tipo de cambio, combustibles, pre
 
 ![Arquitectura detallada de la plataforma](docs/architecture/architecture_es.png)
 
-Fuentes editables: [español](docs/architecture/architecture_es.drawio) e [inglés](docs/architecture/architecture_en.drawio) (se abren en [diagrams.net](https://app.diagrams.net)). Decisión de diseño: [ADR de almacenamiento y gobierno](docs/architecture/01_Storage_and_Governance_ADR.md).
+Fuentes editables: [español](docs/architecture/architecture_es.drawio) e [inglés](docs/architecture/architecture_en.drawio) (se abren en [diagrams.net](https://app.diagrams.net)). Decisión de diseño: [ADR de almacenamiento y gobierno](docs/architecture/01_ADR_Almacenamiento_y_Gobierno.md).
 
 </details>
 
@@ -138,7 +138,7 @@ La web y los gráficos usan los colores de la bandera dominicana y las medallas 
 | Fuente adicional de combustibles | Completa: los avisos semanales del MICM (PDF) añaden las semanas que el archivo de datos abiertos aún no tiene |
 | Frescura de los datos en la web | Completa: cada indicador muestra la fecha del último dato publicado por su fuente |
 | README y documentación en español e inglés | Completos: README en ambos idiomas, banner, diagrama de arquitectura y detalle técnico |
-| Arquitectura de la solución | Casi completa: diagrama (ES/EN) publicado; el ADR de almacenamiento y gobierno aún figura como "propuesto" y falta actualizarlo a lo implementado |
+| Arquitectura de la solución | Completa: diagrama (ES/EN) y [ADR de almacenamiento y gobierno](docs/architecture/01_ADR_Almacenamiento_y_Gobierno.md) actualizado a lo implementado (v2.0) |
 | Diccionario de datos, mapeo origen-destino, modelo de datos y contratos de calidad | Parcial: las reglas de calidad ya se aplican en los pipelines y varias tablas Plata ya llevan comentarios en Unity Catalog; falta el documento formal |
 | Panel nativo en Databricks (AI/BI) | Planificado |
 | Video del proyecto | Completo: [recorrido completo en YouTube](https://youtu.be/-aDD3cYoCOU) |

@@ -7,7 +7,7 @@
 - [Project Charter](02_Project_Charter.md)
 - [Business Questions & KPI Catalog](03_Business_Questions_KPI_Catalog.md)
 - [Data Source Assessment](04_Data_Source_Assessment.md)
-- [Storage & Governance ADR](architecture/01_Storage_and_Governance_ADR.md) (proposed)
+- [Storage & Governance ADR](architecture/01_Storage_and_Governance_ADR.md) (v2.0, implemented)
 
 **Data profiling** (in [`profiling/`](../profiling/))
 - [MICM fuel prices](../profiling/micm/README.md)
