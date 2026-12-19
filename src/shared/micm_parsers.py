@@ -94,7 +94,7 @@ NOTICE_COLUMNS = {
 _PREFIXES = sorted(NOTICE_COLUMNS, key=len, reverse=True)
 CORE_FUELS = ["GASOLINA PREMIUM", "GASOLINA REGULAR", "GASOIL REGULAR", "GASOIL OPTIMO ", "GLP "]
 _NUM = re.compile(r"^\(?-?[\d,]+\.\d{2}\)?$")
-_PERIOD = re.compile(r"\((\d{1,2})\)\s+de\s+([a-záéíóú]+)\s+al\s+d[ií]a\s+[a-záéíóú]+\s+(?:[a-záéíóú]+\s+)*\((\d{1,2})\)\s+de\s+([a-záéíóú]+)"
+_PERIOD = re.compile(r"\((\d{1,2})\)(?:\s+de\s+([a-záéíóú]+))?\s+al\s+d[ií]a\s+[a-záéíóú]+\s+(?:[a-záéíóú]+\s+)*\((\d{1,2})\)\s+de\s+([a-záéíóú]+)"
                      r"\s+de\s+dos\s+mil\s+[a-záéíóú\s]+?\((\d{4})\)", re.I)
 
 
@@ -124,7 +124,10 @@ def parse_notice_header(text):
     m = _PERIOD.search(flat)
     if not m:
         raise ValueError("notice period not found: layout changed")
-    d1, m1, d2, m2, y = int(m[1]), MONTHS.get(m[2].lower()), int(m[3]), MONTHS.get(m[4].lower()), int(m[5])
+    # When the week falls inside one month the notice prints the month only on the second date ("doce (12) al día viernes dieciocho (18) de diciembre").
+    d1, d2, y = int(m[1]), int(m[3]), int(m[5])
+    m2 = MONTHS.get(m[4].lower())
+    m1 = MONTHS.get(m[2].lower()) if m[2] else m2
     if m1 is None or m2 is None:
         raise ValueError(f"unknown month in notice period: {m[2]!r}/{m[4]!r}")
     start = dt.date(y - 1 if m1 > m2 else y, m1, d1)
