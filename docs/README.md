@@ -6,7 +6,7 @@ Este directorio contiene la documentación de negocio, funcional, de datos, de a
 
 La documentación sigue el ciclo de vida completo del proyecto: desde el descubrimiento del negocio y la evaluación de las fuentes de datos hasta la ingeniería de datos, la analítica, la orquestación y la inteligencia de negocios.
 
-> Los documentos 01 a 04 (requisitos, acta, catálogo de KPI y evaluación de fuentes) están redactados en inglés. Esta página, [`powerbi/`](../powerbi/README.md), [`web/`](../web/README.md), el [detalle técnico](05_Detalle_Tecnico.md) y el [ADR de arquitectura](architecture/01_ADR_Almacenamiento_y_Gobierno.md) están disponibles en español; la versión en inglés de cada uno se enlaza arriba.
+> Toda la documentación está disponible en español (esta página, los documentos 01 a 05, [`powerbi/`](../powerbi/README.md), [`web/`](../web/README.md) y el [ADR de arquitectura](architecture/01_ADR_Almacenamiento_y_Gobierno.md)). Cada documento conserva su versión en inglés como archivo `.en.md`, enlazada al inicio de la página.
 
 ---
 

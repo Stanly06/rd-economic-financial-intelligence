@@ -1,258 +1,262 @@
-# Data Source Assessment
+<p align="center"><b>Español</b> · <a href="04_Data_Source_Assessment.en.md">English</a></p>
 
-## RD Economic & Financial Intelligence Platform
+# Evaluación de fuentes de datos
 
-> **Assessment of official, public, reliable, and technically feasible data sources required to build the Dominican Republic Economic & Financial Intelligence Platform.**
+## Plataforma de Inteligencia Económica y Financiera de la República Dominicana
+
+> **Evaluación de las fuentes de datos oficiales, públicas, confiables y técnicamente viables necesarias para construir la Plataforma de Inteligencia Económica y Financiera de la República Dominicana.**
 
 ---
 
-## Document Information
+## Información del documento
 
-| Attribute | Details |
+| Atributo | Detalle |
 |---|---|
-| **Project Name** | RD Economic & Financial Intelligence Platform |
-| **Document Type** | Data Source Assessment |
-| **Document Version** | 1.0 |
-| **Status** | Draft / Data Profiling Pending |
-| **Project Type** | Data Engineering & Business Intelligence Case Study |
-| **Primary Platform** | Databricks |
-| **Architecture Approach** | Lakehouse / Medallion Architecture |
-| **Geographic Scope** | Dominican Republic |
-| **Project Owner** | Stanly Fernandez |
-| **Repository** | `rd-economic-financial-intelligence` |
-| **Detailed Working File** | `04_Data_Source_Assessment.xlsx` |
+| **Nombre del proyecto** | Plataforma de Inteligencia Económica y Financiera de la República Dominicana (*RD Economic & Financial Intelligence Platform*) |
+| **Tipo de documento** | Evaluación de fuentes de datos |
+| **Versión del documento** | 1.0 |
+| **Estado** | Borrador / perfilado de datos pendiente |
+| **Tipo de proyecto** | Caso de estudio de ingeniería de datos e inteligencia de negocios |
+| **Plataforma principal** | Databricks |
+| **Enfoque de arquitectura** | Lakehouse / arquitectura Medallion |
+| **Alcance geográfico** | República Dominicana |
+| **Responsable del proyecto** | Stanly Fernandez |
+| **Repositorio** | `rd-economic-financial-intelligence` |
+| **Archivo de trabajo detallado** | `04_Data_Source_Assessment.xlsx` |
+
+> Este es el documento de evaluación de la fase de descubrimiento de datos, conservado tal como se redactó. Las decisiones posteriores, ya validadas con los archivos reales, están en [`05_Detalle_Tecnico.md`](05_Detalle_Tecnico.md) y en el [README del proyecto](README.md).
 
 ---
 
-# Table of Contents
+# Tabla de contenido
 
-1. [Purpose](#1-purpose)
-2. [Assessment Objectives](#2-assessment-objectives)
-3. [RD-First Data Governance Principle](#3-rd-first-data-governance-principle)
-4. [Source Selection Criteria](#4-source-selection-criteria)
-5. [Source Assessment Summary](#5-source-assessment-summary)
+1. [Propósito](#1-propósito)
+2. [Objetivos de la evaluación](#2-objetivos-de-la-evaluación)
+3. [Principio de gobernanza RD primero](#3-principio-de-gobernanza-rd-primero)
+4. [Criterios de selección de fuentes](#4-criterios-de-selección-de-fuentes)
+5. [Resumen de la evaluación de fuentes](#5-resumen-de-la-evaluación-de-fuentes)
 6. [Banco Central de la República Dominicana](#6-banco-central-de-la-república-dominicana)
-7. [MICM — Dominican Fuel Prices](#7-micm--dominican-fuel-prices)
-8. [Pro Consumidor — Consumer Prices](#8-pro-consumidor--consumer-prices)
-9. [Ministry of Agriculture — Agricultural Prices](#9-ministry-of-agriculture--agricultural-prices)
-10. [SIE — Electricity Tariffs](#10-sie--electricity-tariffs)
-11. [External Driver — International Oil](#11-external-driver--international-oil)
-12. [Housing & Rental Data](#12-housing--rental-data)
-13. [KPI-to-Source Traceability](#13-kpi-to-source-traceability)
-14. [Data Ingestion Assessment](#14-data-ingestion-assessment)
-15. [MVP Source Decision](#15-mvp-source-decision)
-16. [Data Quality & Engineering Risks](#16-data-quality--engineering-risks)
-17. [Preliminary Ingestion Strategy](#17-preliminary-ingestion-strategy)
-18. [Source Governance](#18-source-governance)
-19. [Data Profiling Requirements](#19-data-profiling-requirements)
-20. [Definition of Done](#20-definition-of-done)
-21. [Next Steps](#21-next-steps)
+7. [MICM: precios de combustibles dominicanos](#7-micm-precios-de-combustibles-dominicanos)
+8. [Pro Consumidor: precios al consumidor](#8-pro-consumidor-precios-al-consumidor)
+9. [Ministerio de Agricultura: precios agrícolas](#9-ministerio-de-agricultura-precios-agrícolas)
+10. [SIE: tarifas eléctricas](#10-sie-tarifas-eléctricas)
+11. [Variable externa: petróleo internacional](#11-variable-externa-petróleo-internacional)
+12. [Datos de vivienda y alquileres](#12-datos-de-vivienda-y-alquileres)
+13. [Trazabilidad entre KPI y fuentes](#13-trazabilidad-entre-kpi-y-fuentes)
+14. [Evaluación de la ingesta de datos](#14-evaluación-de-la-ingesta-de-datos)
+15. [Decisión de fuentes del MVP](#15-decisión-de-fuentes-del-mvp)
+16. [Riesgos de calidad de datos e ingeniería](#16-riesgos-de-calidad-de-datos-e-ingeniería)
+17. [Estrategia preliminar de ingesta](#17-estrategia-preliminar-de-ingesta)
+18. [Gobernanza de las fuentes](#18-gobernanza-de-las-fuentes)
+19. [Requerimientos de perfilado de datos](#19-requerimientos-de-perfilado-de-datos)
+20. [Definición de terminado](#20-definición-de-terminado)
+21. [Próximos pasos](#21-próximos-pasos)
 
 ---
 
-# 1. Purpose
+# 1. Propósito
 
-The purpose of the **Data Source Assessment** is to determine whether the data required by the Business Questions and KPI Catalog can be obtained from reliable and technically sustainable sources.
+El propósito de la **evaluación de fuentes de datos** es determinar si los datos que exigen las preguntas de negocio y el catálogo de KPI se pueden obtener de fuentes confiables y técnicamente sostenibles.
 
-The assessment connects:
+La evaluación conecta:
 
 ```text
-Business Question
+Pregunta de negocio
         ↓
 KPI
         ↓
-Required Data
+Datos requeridos
         ↓
-Candidate Source
+Fuente candidata
         ↓
-Source Assessment
+Evaluación de la fuente
         ↓
-Data Profiling
+Perfilado de datos
         ↓
-Ingestion Strategy
+Estrategia de ingesta
         ↓
-Bronze
+Bronce
         ↓
-Silver
+Plata
         ↓
-Gold
+Oro
         ↓
-Dashboard
+Panel
         ↓
-Business Insight
+Hallazgo de negocio
 ```
 
-The objective is to prevent technical implementation from beginning before the required data has been evaluated.
+El objetivo es evitar que la implementación técnica comience antes de evaluar los datos requeridos.
 
-This document therefore acts as the bridge between:
+Por eso este documento es el puente entre:
 
 ```text
-BUSINESS DISCOVERY
+DESCUBRIMIENTO DE NEGOCIO
         ↓
-DATA DISCOVERY
+DESCUBRIMIENTO DE DATOS
         ↓
-TECHNICAL DESIGN
+DISEÑO TÉCNICO
 ```
 
 ---
 
-# 2. Assessment Objectives
+# 2. Objetivos de la evaluación
 
-The Data Source Assessment evaluates whether each candidate source can support the analytical requirements of the platform.
+La evaluación de fuentes de datos analiza si cada fuente candidata puede apoyar los requerimientos analíticos de la plataforma.
 
-Each source is evaluated according to:
+Cada fuente se evalúa según:
 
-- Institution
-- Dataset
-- Geographic scope
-- Source role
-- Historical coverage
-- Update frequency
-- Data granularity
-- Access mechanism
-- File format
-- Automation potential
-- Expected data quality
-- Schema stability
-- Incremental ingestion feasibility
-- KPI coverage
-- Engineering complexity
-- Legal and operational sustainability
-- MVP relevance
+- Institución
+- Conjunto de datos
+- Alcance geográfico
+- Rol de la fuente
+- Cobertura histórica
+- Frecuencia de actualización
+- Granularidad de los datos
+- Mecanismo de acceso
+- Formato del archivo
+- Potencial de automatización
+- Calidad esperada de los datos
+- Estabilidad del esquema
+- Viabilidad de la ingesta incremental
+- Cobertura de KPI
+- Complejidad de ingeniería
+- Sostenibilidad legal y operativa
+- Relevancia para el MVP
 
-The assessment also identifies:
+La evaluación también identifica:
 
-- Sources suitable for the MVP
-- Sources requiring additional investigation
-- Sources better suited for Phase 2
-- Sources that should be excluded
-- External variables that may support Dominican economic analysis
-
----
-
-# 3. RD-First Data Governance Principle
-
-The platform follows an explicit:
-
-## RD-First Rule
-
-> **The RD Economic & Financial Intelligence Platform prioritizes data representing prices, economic indicators, markets, financial conditions, and cost-of-living conditions in the Dominican Republic.**
-
-The primary analytical subject of the platform is:
-
-```text
-DOMINICAN REPUBLIC
-```
-
-The core datasets should therefore describe Dominican conditions.
-
-Examples include:
-
-```text
-Dominican CPI
-Dominican Inflation
-USD/DOP Exchange Rate
-Dominican Monetary Policy Rate
-Dominican Fuel Prices
-Dominican Consumer Prices
-Dominican Agricultural Prices
-Dominican Electricity Tariffs
-Dominican Housing Costs
-```
+- Fuentes adecuadas para el MVP
+- Fuentes que requieren investigación adicional
+- Fuentes más adecuadas para la Fase 2
+- Fuentes que deben excluirse
+- Variables externas que pueden apoyar el análisis económico dominicano
 
 ---
 
-## 3.1 International Data Rule
+# 3. Principio de gobernanza RD primero
 
-International datasets are not included simply because they are economically interesting.
+La plataforma sigue una regla explícita:
 
-International data may only be incorporated when it has a clear analytical relationship with a Dominican KPI.
+## Regla RD primero
 
-The governance rule is:
+> **La Plataforma de Inteligencia Económica y Financiera de la República Dominicana da prioridad a los datos que representan precios, indicadores económicos, mercados, condiciones financieras y condiciones de costo de vida en la República Dominicana.**
+
+El sujeto analítico principal de la plataforma es:
 
 ```text
-IF Geographic_Scope != "Dominican Republic"
-AND Source_Role != "External Driver"
-
-THEN
-
-Exclude dataset from platform
+REPÚBLICA DOMINICANA
 ```
 
-Example of an accepted international variable:
+Por lo tanto, los conjuntos de datos centrales deben describir condiciones dominicanas.
+
+Algunos ejemplos:
+
+```text
+IPC dominicano
+Inflación dominicana
+Tipo de cambio USD/DOP
+Tasa de política monetaria dominicana
+Precios de combustibles dominicanos
+Precios al consumidor dominicanos
+Precios agrícolas dominicanos
+Tarifas eléctricas dominicanas
+Costos de vivienda dominicanos
+```
+
+---
+
+## 3.1 Regla sobre datos internacionales
+
+Los conjuntos de datos internacionales no se incluyen solo porque sean económicamente interesantes.
+
+Los datos internacionales solo pueden incorporarse cuando tengan una relación analítica clara con un KPI dominicano.
+
+La regla de gobernanza es:
+
+```text
+SI Alcance_geográfico != "República Dominicana"
+Y Rol_de_la_fuente != "Variable externa"
+
+ENTONCES
+
+Excluir el conjunto de datos de la plataforma
+```
+
+Ejemplo de una variable internacional aceptada:
 
 ```text
 WTI / Brent
       ↓
-International Oil Market
+Mercado internacional del petróleo
       ↓
-Potential External Pressure
+Posible presión externa
       ↓
-Dominican Fuel Prices
+Precios de combustibles dominicanos
       ↓
-Dominican Inflation / Cost of Living
+Inflación / costo de vida dominicano
 ```
 
-WTI and Brent are therefore classified as:
+Por eso WTI y Brent se clasifican como:
 
 ```text
-Geographic Scope = International
-Source Role       = External Driver
+Alcance geográfico = Internacional
+Rol de la fuente   = Variable externa
 ```
 
-They must never be presented as Dominican price data.
+Nunca deben presentarse como datos de precios dominicanos.
 
 ---
 
-# 4. Source Selection Criteria
+# 4. Criterios de selección de fuentes
 
-Candidate sources are evaluated across five major dimensions.
+Las fuentes candidatas se evalúan en cinco dimensiones principales.
 
-## 4.1 Business Relevance
+## 4.1 Relevancia para el negocio
 
-The dataset must support at least one defined business question or KPI.
+El conjunto de datos debe apoyar al menos una pregunta de negocio o un KPI definido.
 
 ```text
-Source
+Fuente
    ↓
 KPI
    ↓
-Business Question
+Pregunta de negocio
 ```
 
-Datasets without a clear analytical purpose should not be incorporated.
+No deben incorporarse conjuntos de datos sin un propósito analítico claro.
 
 ---
 
-## 4.2 Geographic Relevance
+## 4.2 Relevancia geográfica
 
-Priority is given to:
+Se da prioridad a:
 
 ```text
-Dominican Republic data
+Datos de la República Dominicana
 ```
 
-International sources require explicit justification as external drivers.
+Las fuentes internacionales requieren una justificación explícita como variables externas.
 
 ---
 
-## 4.3 Source Authority
+## 4.3 Autoridad de la fuente
 
-Preferred sources include:
+Las fuentes preferidas incluyen:
 
-- Dominican government institutions
-- Dominican regulatory agencies
-- Dominican statistical institutions
-- Official public datasets
-- International government institutions when required for external drivers
+- Instituciones del gobierno dominicano
+- Organismos reguladores dominicanos
+- Instituciones estadísticas dominicanas
+- Conjuntos de datos públicos oficiales
+- Instituciones gubernamentales internacionales cuando se requieran para variables externas
 
-Primary official sources are preferred over secondary aggregators.
+Se prefieren las fuentes oficiales primarias sobre los agregadores secundarios.
 
 ---
 
-## 4.4 Technical Feasibility
+## 4.4 Viabilidad técnica
 
-Preferred formats include:
+Los formatos preferidos incluyen:
 
 ```text
 API
@@ -262,388 +266,388 @@ XLSX
 ODS
 ```
 
-Less desirable formats include:
+Los formatos menos deseables incluyen:
 
 ```text
 HTML
 PDF
-Manual publications
+Publicaciones manuales
 ```
 
-PDF-based sources are not automatically rejected, but they introduce additional extraction and validation complexity.
+Las fuentes en PDF no se rechazan automáticamente, pero añaden complejidad de extracción y validación.
 
 ---
 
-## 4.5 Historical Coverage
+## 4.5 Cobertura histórica
 
-Historical depth is important for calculating:
+La profundidad histórica es importante para calcular:
 
 ```text
-MoM
-YoY
-YTD
-Moving Averages
-Volatility
-Seasonality
-Correlation
-Lag Analysis
-52-Week High / Low
+Variación mensual
+Variación interanual
+Variación acumulada del año
+Medias móviles
+Volatilidad
+Estacionalidad
+Correlación
+Análisis de rezagos
+Máximo / mínimo de 52 semanas
 ```
 
-A dataset containing only current observations may therefore support monitoring but not all historical KPIs.
+Un conjunto de datos con solo observaciones actuales puede apoyar el monitoreo, pero no todos los KPI históricos.
 
 ---
 
-# 5. Source Assessment Summary
+# 5. Resumen de la evaluación de fuentes
 
-The current assessment identified the following principal sources.
+La evaluación actual identificó las siguientes fuentes principales.
 
-| Source ID | Institution | Domain | Geography | Role | MVP |
+| ID de la fuente | Institución | Dominio | Geografía | Rol | MVP |
 |---|---|---|---|---|---|
-| SRC-001 | BCRD | CPI | Dominican Republic | Core Domestic | Yes |
-| SRC-002 | BCRD | CPI Groups | Dominican Republic | Core Domestic | Yes |
-| SRC-003 | BCRD | Core Inflation | Dominican Republic | Core Domestic | Yes |
-| SRC-004 | BCRD | USD/DOP | Dominican Republic | Core Domestic | Yes |
-| SRC-005 | BCRD | Monetary Policy | Dominican Republic | Core Domestic | Yes |
-| SRC-006 | MICM | Fuel Prices | Dominican Republic | Core Domestic | Yes |
-| SRC-007 | Pro Consumidor | Consumer Prices | Dominican Republic | Core Domestic | Yes |
-| SRC-008 | Pro Consumidor | Price Surveys | Dominican Republic | Support / Fallback | Support |
-| SRC-009 | Ministry of Agriculture | Producer Prices | Dominican Republic | Core Domestic | Yes |
-| SRC-010 | Ministry of Agriculture | Wholesale Prices | Dominican Republic | Core Domestic | Yes |
-| SRC-011 | Ministry of Agriculture | Retail Prices | Dominican Republic | Core Domestic | Yes |
-| SRC-012 | Ministry of Agriculture | Interdiary Prices | Dominican Republic | Core Domestic | Yes |
-| SRC-013 | Ministry of Agriculture | Supermarket Prices | Dominican Republic | Core Domestic | Yes |
-| SRC-014 | SIE | Electricity Tariffs | Dominican Republic | Core Domestic | Phase 2 |
-| SRC-015 | U.S. EIA | WTI / Brent | International | External Driver | Yes — External |
-| SRC-016 | TBD | Housing / Rentals | Dominican Republic | Core Domestic | Deferred |
+| SRC-001 | BCRD | IPC | República Dominicana | Doméstica central | Sí |
+| SRC-002 | BCRD | Grupos del IPC | República Dominicana | Doméstica central | Sí |
+| SRC-003 | BCRD | Inflación subyacente | República Dominicana | Doméstica central | Sí |
+| SRC-004 | BCRD | USD/DOP | República Dominicana | Doméstica central | Sí |
+| SRC-005 | BCRD | Política monetaria | República Dominicana | Doméstica central | Sí |
+| SRC-006 | MICM | Precios de combustibles | República Dominicana | Doméstica central | Sí |
+| SRC-007 | Pro Consumidor | Precios al consumidor | República Dominicana | Doméstica central | Sí |
+| SRC-008 | Pro Consumidor | Encuestas de precios | República Dominicana | Apoyo / respaldo | Apoyo |
+| SRC-009 | Ministerio de Agricultura | Precios al productor | República Dominicana | Doméstica central | Sí |
+| SRC-010 | Ministerio de Agricultura | Precios al por mayor | República Dominicana | Doméstica central | Sí |
+| SRC-011 | Ministerio de Agricultura | Precios al detalle | República Dominicana | Doméstica central | Sí |
+| SRC-012 | Ministerio de Agricultura | Precios interdiarios | República Dominicana | Doméstica central | Sí |
+| SRC-013 | Ministerio de Agricultura | Precios en supermercados | República Dominicana | Doméstica central | Sí |
+| SRC-014 | SIE | Tarifas eléctricas | República Dominicana | Doméstica central | Fase 2 |
+| SRC-015 | EIA de EE. UU. | WTI / Brent | Internacional | Variable externa | Sí (externa) |
+| SRC-016 | Por definir | Vivienda / alquileres | República Dominicana | Doméstica central | Diferida |
 
 ---
 
 # 6. Banco Central de la República Dominicana
 
-The **Banco Central de la República Dominicana (BCRD)** is expected to be the primary source for the macroeconomic and financial component of the platform.
+Se espera que el **Banco Central de la República Dominicana (BCRD)** sea la fuente principal del componente macroeconómico y financiero de la plataforma.
 
-The initial BCRD datasets include:
+Los conjuntos de datos iniciales del BCRD incluyen:
 
 ```text
 BCRD
 │
-├── Consumer Price Index
-├── CPI by Expenditure Group
-├── Core / Underlying Inflation
-├── USD/DOP Exchange Rate
-└── Monetary Policy Rate
+├── Índice de Precios al Consumidor
+├── IPC por grupo de gasto
+├── Inflación subyacente
+├── Tipo de cambio USD/DOP
+└── Tasa de política monetaria
 ```
 
 ---
 
-## 6.1 Consumer Price Index
+## 6.1 Índice de Precios al Consumidor
 
-### Source ID
+### ID de la fuente
 
 ```text
 SRC-001
 ```
 
-### Domain
+### Dominio
 
 ```text
-Inflation & CPI
+Inflación e IPC
 ```
 
-### Geographic Scope
+### Alcance geográfico
 
 ```text
-Dominican Republic
+República Dominicana
 ```
 
-### Source Role
+### Rol de la fuente
 
 ```text
-Core Domestic
+Doméstica central
 ```
 
-### Expected Frequency
+### Frecuencia esperada
 
 ```text
-Monthly
+Mensual
 ```
 
-### Supported KPIs
+### KPI que apoya
 
 ```text
-INF-001 CPI Index
-INF-002 Monthly Inflation
-INF-003 YoY Inflation
-INF-004 YTD Inflation
+INF-001 Índice IPC
+INF-002 Inflación mensual
+INF-003 Inflación interanual
+INF-004 Inflación acumulada del año
 ```
 
-### Preliminary Assessment
+### Evaluación preliminar
 
 ```text
-Business Value:          HIGH
-Historical Value:        HIGH
-Automation Potential:    HIGH
-Data Quality Risk:       LOW
-MVP Decision:            INCLUDE
+Valor de negocio:             ALTO
+Valor histórico:              ALTO
+Potencial de automatización:  ALTO
+Riesgo de calidad de datos:   BAJO
+Decisión para el MVP:         INCLUIR
 ```
 
-Before implementation, the actual downloaded dataset must be profiled.
+Antes de la implementación, se debe perfilar el conjunto de datos realmente descargado.
 
 ---
 
-# 6.2 CPI by Expenditure Group
+# 6.2 IPC por grupo de gasto
 
-### Source ID
+### ID de la fuente
 
 ```text
 SRC-002
 ```
 
-Supports:
+Apoya:
 
 ```text
-INF-006 Inflation by Expenditure Group
+INF-006 Inflación por grupo de gasto
 ```
 
-Expected analytical grain:
+Granularidad analítica esperada:
 
 ```text
-Month
+Mes
 ×
-Expenditure Group
+Grupo de gasto
 ```
 
-Potential engineering consideration:
+Consideración de ingeniería potencial:
 
-Historical CPI classifications or base periods may introduce changes in category taxonomy.
+Las clasificaciones históricas o los períodos base del IPC pueden introducir cambios en la taxonomía de categorías.
 
-This must be evaluated during Data Profiling.
+Esto debe evaluarse durante el perfilado de datos.
 
 ---
 
-# 6.3 Core / Underlying Inflation
+# 6.3 Inflación subyacente
 
-### Source ID
+### ID de la fuente
 
 ```text
 SRC-003
 ```
 
-Supports:
+Apoya:
 
 ```text
-INF-005 Core Inflation
+INF-005 Inflación subyacente
 ```
 
-The platform should preserve the official methodology used by the source.
+La plataforma debe conservar la metodología oficial de la fuente.
 
-The project should not independently redefine core inflation.
+El proyecto no debe redefinir por su cuenta la inflación subyacente.
 
 ---
 
-# 6.4 USD/DOP Exchange Rate
+# 6.4 Tipo de cambio USD/DOP
 
-### Source ID
+### ID de la fuente
 
 ```text
 SRC-004
 ```
 
-### Domain
+### Dominio
 
 ```text
-Foreign Exchange
+Tipo de cambio
 ```
 
-### Geographic Scope
+### Alcance geográfico
 
 ```text
-Dominican Republic
+República Dominicana
 ```
 
-The USD/DOP exchange rate represents the value of the Dominican peso relative to the U.S. dollar and therefore remains a domestic analytical indicator.
+El tipo de cambio USD/DOP representa el valor del peso dominicano frente al dólar estadounidense y por eso sigue siendo un indicador analítico doméstico.
 
-Potential observations include:
+Las observaciones potenciales incluyen:
 
 ```text
-Date
-Buy Rate
-Sell Rate
-Appreciation / Depreciation
+Fecha
+Tasa de compra
+Tasa de venta
+Apreciación / depreciación
 ```
 
-Supported KPIs:
+KPI que apoya:
 
 ```text
-FX-001 USD/DOP Buy Rate
-FX-002 USD/DOP Sell Rate
-FX-003 Daily FX Change
-FX-004 MoM FX Change
-FX-005 YoY FX Change
-FX-006 YTD FX Change
-FX-007 30-Day Moving Average
-FX-008 52-Week High
-FX-009 52-Week Low
+FX-001 Tasa de compra USD/DOP
+FX-002 Tasa de venta USD/DOP
+FX-003 Variación diaria del tipo de cambio
+FX-004 Variación mensual del tipo de cambio
+FX-005 Variación interanual del tipo de cambio
+FX-006 Variación acumulada del año del tipo de cambio
+FX-007 Media móvil de 30 días
+FX-008 Máximo de 52 semanas
+FX-009 Mínimo de 52 semanas
 ```
 
-### Assessment
+### Evaluación
 
 ```text
-Source Readiness:        HIGH
-Automation Potential:   HIGH
-Engineering Complexity: LOW
-MVP:                    YES
+Preparación de la fuente:        ALTA
+Potencial de automatización:     ALTO
+Complejidad de ingeniería:       BAJA
+MVP:                             SÍ
 ```
 
-This dataset is a strong candidate for one of the first ingestion pipelines implemented in Databricks.
+Este conjunto de datos es un candidato sólido para uno de los primeros pipelines de ingesta implementados en Databricks.
 
 ---
 
-# 6.5 Monetary Policy Rate
+# 6.5 Tasa de política monetaria
 
-### Source ID
+### ID de la fuente
 
 ```text
 SRC-005
 ```
 
-### Domain
+### Dominio
 
 ```text
-Monetary Policy
+Política monetaria
 ```
 
-Supported KPIs:
+KPI que apoya:
 
 ```text
-MON-001 Monetary Policy Rate
-MON-002 Policy Rate Change
-MON-003 Policy Rate YTD Change
-MON-004 Inflation–Policy Rate Spread
-MON-005 Real Policy Rate Proxy
+MON-001 Tasa de política monetaria
+MON-002 Cambio en la tasa de política
+MON-003 Cambio acumulado del año de la tasa de política
+MON-004 Diferencial entre inflación y tasa de política
+MON-005 Aproximación de la tasa de política real
 ```
 
-The natural structure should preserve policy-rate effective dates rather than artificially generating new rate observations when no policy change occurred.
+La estructura natural debe conservar las fechas de vigencia de la tasa de política, en lugar de generar artificialmente nuevas observaciones cuando no hubo un cambio de política.
 
-Potential structure:
+Estructura potencial:
 
 ```text
-Effective Date
-Policy Rate
+Fecha de vigencia
+Tasa de política
 ```
 
-A monthly analytical snapshot may later be derived in Silver or Gold.
+Más adelante se puede derivar una vista analítica mensual en Plata u Oro.
 
 ---
 
-# 7. MICM — Dominican Fuel Prices
+# 7. MICM: precios de combustibles dominicanos
 
-The **Ministerio de Industria, Comercio y Mipymes (MICM)** is the primary candidate source for official Dominican fuel prices.
+El **Ministerio de Industria, Comercio y Mipymes (MICM)** es la fuente candidata principal de los precios oficiales de combustibles dominicanos.
 
-### Source ID
+### ID de la fuente
 
 ```text
 SRC-006
 ```
 
-### Geographic Scope
+### Alcance geográfico
 
 ```text
-Dominican Republic
+República Dominicana
 ```
 
-### Domain
+### Dominio
 
 ```text
-Fuel Market
+Mercado de combustibles
 ```
 
-### Expected Frequency
+### Frecuencia esperada
 
 ```text
-Weekly
+Semanal
 ```
 
-Potential fuel categories include:
+Las categorías de combustible potenciales incluyen:
 
 ```text
-Premium Gasoline
-Regular Gasoline
-Premium Diesel
-Regular Diesel
-LPG
-Natural Gas
-Other Published Fuels
+Gasolina Premium
+Gasolina Regular
+Gasoil Premium
+Gasoil Regular
+GLP
+Gas natural
+Otros combustibles publicados
 ```
 
-The actual taxonomy will be derived from the source.
+La taxonomía real se derivará de la fuente.
 
-Supported KPIs:
+KPI que apoya:
 
 ```text
-FUEL-001 Current Fuel Price
-FUEL-002 Previous Week Price
-FUEL-003 Weekly Price Change
-FUEL-004 Weekly Price Change %
-FUEL-005 Monthly Price Change %
-FUEL-006 YoY Price Change %
-FUEL-007 YTD Price Change %
-FUEL-008 4-Week Moving Average
-FUEL-009 12-Week Moving Average
-FUEL-010 52-Week High
-FUEL-011 52-Week Low
-FUEL-012 Fuel Price Volatility
+FUEL-001 Precio actual del combustible
+FUEL-002 Precio de la semana anterior
+FUEL-003 Variación semanal del precio
+FUEL-004 Variación semanal del precio %
+FUEL-005 Variación mensual del precio %
+FUEL-006 Variación interanual del precio %
+FUEL-007 Variación acumulada del año del precio %
+FUEL-008 Media móvil de 4 semanas
+FUEL-009 Media móvil de 12 semanas
+FUEL-010 Máximo de 52 semanas
+FUEL-011 Mínimo de 52 semanas
+FUEL-012 Volatilidad del precio del combustible
 ```
 
-### Assessment
+### Evaluación
 
 ```text
-Business Value:          HIGH
-RD Relevance:            HIGH
-Historical Value:        HIGH
-Automation Potential:    MEDIUM
-Engineering Complexity:  MEDIUM
-MVP Decision:            INCLUDE
+Valor de negocio:                ALTO
+Relevancia para RD:              ALTA
+Valor histórico:                 ALTO
+Potencial de automatización:     MEDIO
+Complejidad de ingeniería:       MEDIA
+Decisión para el MVP:            INCLUIR
 ```
 
-### Primary Risk
+### Riesgo principal
 
-The major uncertainty is not the economic relevance of the data.
+La mayor incertidumbre no es la relevancia económica de los datos.
 
-The primary issue is:
+El problema principal es:
 
 ```text
-Historical publication format consistency
+Consistencia del formato de publicación histórico
 ```
 
-Before designing ingestion, representative historical files should be collected and compared.
+Antes de diseñar la ingesta, se deben recopilar y comparar archivos históricos representativos.
 
 ---
 
-# 8. Pro Consumidor — Consumer Prices
+# 8. Pro Consumidor: precios al consumidor
 
-Pro Consumidor is a primary candidate source for consumer and basic-basket price analysis.
+Pro Consumidor es una fuente candidata principal para el análisis de precios al consumidor y de la canasta básica.
 
-### Primary Source
+### Fuente principal
 
 ```text
 SRC-007
 ```
 
-### Supporting Source
+### Fuente de apoyo
 
 ```text
 SRC-008
 ```
 
-### Geographic Scope
+### Alcance geográfico
 
 ```text
-Dominican Republic
+República Dominicana
 ```
 
-Potential structured formats include:
+Los formatos estructurados potenciales incluyen:
 
 ```text
 XLSX
@@ -652,301 +656,301 @@ ODS
 JSON
 ```
 
-Structured formats should be preferred over PDF reports.
+Se deben preferir los formatos estructurados sobre los informes en PDF.
 
 ---
 
-## 8.1 Supported KPIs
+## 8.1 KPI que apoya
 
-Potentially supported:
+Potencialmente apoyados:
 
 ```text
-CON-001 Average Product Price
-CON-002 Median Product Price
-CON-003 Minimum Product Price
-CON-004 Maximum Product Price
-CON-005 Product MoM %
-CON-006 Product YoY %
-CON-007 Product YTD %
-CON-008 Product Price Volatility
-CON-009 Regional Price Difference %
-CON-010 Category Price Index
+CON-001 Precio promedio del producto
+CON-002 Precio mediano del producto
+CON-003 Precio mínimo del producto
+CON-004 Precio máximo del producto
+CON-005 Variación mensual del producto
+CON-006 Variación interanual del producto
+CON-007 Variación acumulada del año del producto
+CON-008 Volatilidad del precio del producto
+CON-009 Diferencia regional de precio %
+CON-010 Índice de precios por categoría
 ```
 
-However, not all KPIs should automatically be considered validated.
+Sin embargo, no todos los KPI deben considerarse validados automáticamente.
 
 ---
 
-## 8.2 Historical Dependency
+## 8.2 Dependencia histórica
 
-Metrics such as:
-
-```text
-YoY
-YTD
-Seasonality
-Long-term volatility
-```
-
-require comparable historical observations.
-
-Therefore:
+Métricas como:
 
 ```text
-Current Price KPIs → High feasibility
-
-Historical Change KPIs → Dependent on historical comparability
+Variación interanual
+Variación acumulada del año
+Estacionalidad
+Volatilidad de largo plazo
 ```
 
-This will be tested during Data Profiling.
+requieren observaciones históricas comparables.
+
+Por lo tanto:
+
+```text
+KPI de precios actuales → Alta viabilidad
+
+KPI de cambio histórico → Dependen de la comparabilidad histórica
+```
+
+Esto se probará durante el perfilado de datos.
 
 ---
 
-## 8.3 Product Comparability
+## 8.3 Comparabilidad de productos
 
-Consumer products may differ by:
-
-```text
-Product
-Brand
-Presentation
-Quantity
-Unit
-Store
-Location
-Date
-```
-
-Therefore:
+Los productos de consumo pueden diferir en:
 
 ```text
-Rice Brand A — 1 lb
+Producto
+Marca
+Presentación
+Cantidad
+Unidad
+Tienda
+Ubicación
+Fecha
 ```
 
-must not automatically be treated as equivalent to:
+Por lo tanto:
 
 ```text
-Rice Brand B — 5 lb
+Arroz Marca A — 1 lb
 ```
 
-Standardization may eventually require normalized metrics such as:
+no debe tratarse automáticamente como equivalente a:
 
 ```text
-DOP per pound
-DOP per kilogram
-DOP per liter
-DOP per unit
+Arroz Marca B — 5 lb
 ```
 
-where economically appropriate.
+La estandarización puede requerir eventualmente métricas normalizadas como:
+
+```text
+DOP por libra
+DOP por kilogramo
+DOP por litro
+DOP por unidad
+```
+
+donde sea económicamente apropiado.
 
 ---
 
-# 9. Ministry of Agriculture — Agricultural Prices
+# 9. Ministerio de Agricultura: precios agrícolas
 
-Agricultural data represents one of the richest potential domains identified during the assessment.
+Los datos agrícolas representan uno de los dominios potenciales más ricos identificados durante la evaluación.
 
-Potential layers include:
+Las capas potenciales incluyen:
 
 ```text
-Agricultural Price System
+Sistema de precios agrícolas
 │
-├── Producer Prices
-├── Wholesale Prices
-├── Retail Prices
-├── Interdiary Market Prices
-└── Supermarket Prices
+├── Precios al productor
+├── Precios al por mayor
+├── Precios al detalle
+├── Precios de mercados interdiarios
+└── Precios en supermercados
 ```
 
-This creates the possibility of analyzing different stages of the Dominican agricultural price chain.
+Esto abre la posibilidad de analizar distintas etapas de la cadena de precios agrícolas dominicana.
 
 ---
 
-# 9.1 Producer Prices
+# 9.1 Precios al productor
 
-### Source ID
+### ID de la fuente
 
 ```text
 SRC-009
 ```
 
-Potential analytical grain:
+Granularidad analítica potencial:
 
 ```text
-Period
+Período
 ×
-Product
+Producto
 ×
-Region
+Región
 ```
 
-This layer represents prices closer to agricultural production.
+Esta capa representa los precios más cercanos a la producción agrícola.
 
 ---
 
-# 9.2 Wholesale Prices
+# 9.2 Precios al por mayor
 
-### Source ID
+### ID de la fuente
 
 ```text
 SRC-010
 ```
 
-Potential grain:
+Granularidad potencial:
 
 ```text
-Period
+Período
 ×
-Product
+Producto
 ×
-Wholesale Market
+Mercado mayorista
 ×
-Region
+Región
 ```
 
 ---
 
-# 9.3 Retail Prices
+# 9.3 Precios al detalle
 
-### Source ID
+### ID de la fuente
 
 ```text
 SRC-011
 ```
 
-Potential grain:
+Granularidad potencial:
 
 ```text
-Period
+Período
 ×
-Product
+Producto
 ×
-Retail Market
+Mercado minorista
 ×
-Region
+Región
 ```
 
 ---
 
-# 9.4 Interdiary Prices
+# 9.4 Precios interdiarios
 
-### Source ID
+### ID de la fuente
 
 ```text
 SRC-012
 ```
 
-This dataset may provide higher-frequency observations than the monthly historical datasets.
+Este conjunto de datos puede ofrecer observaciones de mayor frecuencia que los conjuntos históricos mensuales.
 
-Potential use cases include:
+Los casos de uso potenciales incluyen:
 
 ```text
-Short-term price monitoring
-Price volatility
-Market differences
-Regional differences
-Rapid price movements
+Monitoreo de precios de corto plazo
+Volatilidad de precios
+Diferencias entre mercados
+Diferencias regionales
+Movimientos rápidos de precios
 ```
 
 ---
 
-# 9.5 Supermarket Prices
+# 9.5 Precios en supermercados
 
-### Source ID
+### ID de la fuente
 
 ```text
 SRC-013
 ```
 
-Potential grain:
+Granularidad potencial:
 
 ```text
-Period
+Período
 ×
-Product
+Producto
 ×
-Supermarket Chain
+Cadena de supermercados
 ```
 
-This source may provide a useful analytical bridge between:
+Esta fuente puede ofrecer un puente analítico útil entre:
 
 ```text
-Agricultural Prices
+Precios agrícolas
         ↓
-Retail Distribution
+Distribución minorista
         ↓
-Consumer Prices
+Precios al consumidor
 ```
 
 ---
 
-# 9.6 Agricultural KPIs
+# 9.6 KPI agrícolas
 
-These sources potentially support:
+Estas fuentes apoyan potencialmente:
 
 ```text
-AGR-001 Average Agricultural Price
-AGR-002 MoM Price Change %
-AGR-003 YoY Price Change %
-AGR-004 YTD Price Change %
-AGR-005 Price Volatility
-AGR-006 Seasonal Price Index
-AGR-007 Regional Price Difference %
+AGR-001 Precio agrícola promedio
+AGR-002 Variación mensual del precio %
+AGR-003 Variación interanual del precio %
+AGR-004 Variación acumulada del año del precio %
+AGR-005 Volatilidad del precio
+AGR-006 Índice estacional de precios
+AGR-007 Diferencia regional de precio %
 ```
 
-### Assessment
+### Evaluación
 
 ```text
-RD Relevance:            HIGH
-Historical Coverage:     HIGH
-Business Value:          HIGH
-Automation Potential:    HIGH / MEDIUM
-Engineering Complexity:  MEDIUM
-MVP Decision:            INCLUDE
+Relevancia para RD:                  ALTA
+Cobertura histórica:                 ALTA
+Valor de negocio:                    ALTO
+Potencial de automatización:         ALTO / MEDIO
+Complejidad de ingeniería:           MEDIA
+Decisión para el MVP:                INCLUIR
 ```
 
-The main engineering challenge is expected to be standardization.
+Se espera que el principal desafío de ingeniería sea la estandarización.
 
-Potential problems include:
+Los problemas potenciales incluyen:
 
 ```text
-Product naming
-Unit differences
-Market classifications
-Regional naming
-File structure differences
-Missing periods
+Nombres de productos
+Diferencias de unidades
+Clasificaciones de mercados
+Nombres de regiones
+Diferencias en la estructura de los archivos
+Períodos faltantes
 ```
 
 ---
 
-# 10. SIE — Electricity Tariffs
+# 10. SIE: tarifas eléctricas
 
-The **Superintendencia de Electricidad (SIE)** is the primary candidate source for regulated electricity tariffs.
+La **Superintendencia de Electricidad (SIE)** es la fuente candidata principal de las tarifas eléctricas reguladas.
 
-### Source ID
+### ID de la fuente
 
 ```text
 SRC-014
 ```
 
-### Geographic Scope
+### Alcance geográfico
 
 ```text
-Dominican Republic
+República Dominicana
 ```
 
-Potential dimensions include:
+Las dimensiones potenciales incluyen:
 
 ```text
-Period
-Distributor
-Tariff Category
-Consumption Block
-Price per kWh
+Período
+Distribuidora
+Categoría tarifaria
+Bloque de consumo
+Precio por kWh
 ```
 
-Potential distributors include:
+Las distribuidoras potenciales incluyen:
 
 ```text
 EDENORTE
@@ -954,341 +958,341 @@ EDESUR
 EDEESTE
 ```
 
-Supported KPIs:
+KPI que apoya:
 
 ```text
-ENE-001 Electricity Tariff
-ENE-002 MoM Tariff Change %
-ENE-003 YoY Tariff Change %
-ENE-004 YTD Tariff Change %
-ENE-005 Average Cost per kWh
+ENE-001 Tarifa eléctrica
+ENE-002 Variación mensual de la tarifa %
+ENE-003 Variación interanual de la tarifa %
+ENE-004 Variación acumulada del año de la tarifa %
+ENE-005 Costo promedio por kWh
 ```
 
-### Assessment
+### Evaluación
 
 ```text
-RD Relevance:            HIGH
-Source Authority:        HIGH
-Engineering Complexity:  HIGHER
-Automation Potential:    MEDIUM / LOW
-MVP Decision:            PHASE 2
+Relevancia para RD:                  ALTA
+Autoridad de la fuente:              ALTA
+Complejidad de ingeniería:           MAYOR
+Potencial de automatización:         MEDIO / BAJO
+Decisión para el MVP:                FASE 2
 ```
 
-The primary challenge is that tariff information may require processing regulatory documents and understanding tariff categories and consumption blocks.
+El desafío principal es que la información tarifaria puede requerir procesar documentos regulatorios y entender las categorías tarifarias y los bloques de consumo.
 
-Therefore, electricity remains valuable but is not required for the initial MVP.
+Por eso la electricidad sigue siendo valiosa, pero no es necesaria para el MVP inicial.
+
+> **Actualización posterior:** esta fuente se validó finalmente con el anexo del MEM (ver el [catálogo de KPI, sección 15](03_Business_Questions_KPI_Catalog.md#15-kpi-de-energía-y-electricidad)) y quedó incluida en la plataforma.
 
 ---
 
-# 11. External Driver — International Oil
+# 11. Variable externa: petróleo internacional
 
-### Source ID
+### ID de la fuente
 
 ```text
 SRC-015
 ```
 
-### Source Role
+### Rol de la fuente
 
 ```text
-External Driver
+Variable externa
 ```
 
-### Geographic Scope
+### Alcance geográfico
 
 ```text
-International
+Internacional
 ```
 
-Potential benchmarks:
+Referencias (*benchmarks*) potenciales:
 
 ```text
 WTI
 Brent
 ```
 
-These prices are not considered Dominican data.
+Estos precios no se consideran datos dominicanos.
 
-Their inclusion is justified only because they may provide useful context for analyzing Dominican fuel prices.
-
----
-
-## 11.1 Supported KPIs
-
-```text
-OIL-001 WTI Price
-OIL-002 Brent Price
-OIL-003 WTI WoW %
-OIL-004 Brent WoW %
-OIL-005 WTI MoM %
-OIL-006 Brent MoM %
-OIL-007 WTI 30-Day Moving Average
-OIL-008 Brent 30-Day Moving Average
-```
-
-These indicators should be presented as:
-
-```text
-External Market Indicators
-```
-
-not Dominican economic indicators.
+Su inclusión se justifica solo porque pueden dar contexto útil para analizar los precios de combustibles dominicanos.
 
 ---
 
-## 11.2 Relationship Analysis
-
-Potential relationships:
+## 11.1 KPI que apoya
 
 ```text
-WTI_t   ↔ Dominican Fuel_t
-WTI_t   ↔ Dominican Fuel_t+1
-WTI_t   ↔ Dominican Fuel_t+2
-WTI_t   ↔ Dominican Fuel_t+4
-
-Brent_t ↔ Dominican Fuel_t
-Brent_t ↔ Dominican Fuel_t+1
-Brent_t ↔ Dominican Fuel_t+2
-Brent_t ↔ Dominican Fuel_t+4
+OIL-001 Precio del WTI
+OIL-002 Precio del Brent
+OIL-003 WTI, variación semanal %
+OIL-004 Brent, variación semanal %
+OIL-005 WTI, variación mensual %
+OIL-006 Brent, variación mensual %
+OIL-007 WTI, media móvil de 30 días
+OIL-008 Brent, media móvil de 30 días
 ```
 
-Supported relationship KPIs:
+Estos indicadores deben presentarse como:
 
 ```text
-REL-001 Oil/Fuel Correlation
-REL-002 Oil/Fuel Lag Correlation T+1
-REL-003 Oil/Fuel Lag Correlation T+2
-REL-004 Oil/Fuel Lag Correlation T+4
+Indicadores del mercado externo
 ```
 
-The frequency must be aligned before calculating these relationships.
+y no como indicadores económicos dominicanos.
 
-For example:
+---
+
+## 11.2 Análisis de relaciones
+
+Relaciones potenciales:
 
 ```text
-Daily Oil
+WTI_t   ↔ Combustible dominicano_t
+WTI_t   ↔ Combustible dominicano_t+1
+WTI_t   ↔ Combustible dominicano_t+2
+WTI_t   ↔ Combustible dominicano_t+4
+
+Brent_t ↔ Combustible dominicano_t
+Brent_t ↔ Combustible dominicano_t+1
+Brent_t ↔ Combustible dominicano_t+2
+Brent_t ↔ Combustible dominicano_t+4
+```
+
+KPI de relaciones que apoya:
+
+```text
+REL-001 Correlación petróleo/combustible
+REL-002 Correlación petróleo/combustible con rezago T+1
+REL-003 Correlación petróleo/combustible con rezago T+2
+REL-004 Correlación petróleo/combustible con rezago T+4
+```
+
+La frecuencia debe alinearse antes de calcular estas relaciones.
+
+Por ejemplo:
+
+```text
+Petróleo diario
     ↓
-Weekly Aggregation
+Agregación semanal
     ↓
-Weekly Dominican Fuel
+Combustible dominicano semanal
 ```
 
 ---
 
-## Analytical Limitation
+## Limitación analítica
 
 ```text
-Correlation ≠ Causation
+Correlación ≠ Causalidad
 ```
 
-These metrics should be interpreted as exploratory relationships.
+Estas métricas deben interpretarse como relaciones exploratorias.
 
-They should not automatically be presented as evidence that international oil price movements caused a specific Dominican fuel-price movement.
+No deben presentarse automáticamente como evidencia de que los movimientos del precio internacional del petróleo causaron un movimiento específico en el precio de los combustibles dominicanos.
 
 ---
 
-# 12. Housing & Rental Data
+# 12. Datos de vivienda y alquileres
 
-### Source ID
+### ID de la fuente
 
 ```text
 SRC-016
 ```
 
-### Geographic Scope
+### Alcance geográfico
 
 ```text
-Dominican Republic
+República Dominicana
 ```
 
-### Initial KPI
+### KPI inicial
 
 ```text
-HOU-001 Median Rental Asking Price
+HOU-001 Precio mediano de oferta de alquiler
 ```
 
-### Current Status
+### Estado actual
 
 ```text
-Pending Source Validation
+Pendiente de validación de la fuente
 ```
 
-### MVP Decision
+### Decisión para el MVP
 
 ```text
-DEFER
+DIFERIR
 ```
 
-At this stage, a sufficiently sustainable source combining:
+En esta etapa todavía no se ha aprobado una fuente suficientemente sostenible que combine:
 
 ```text
-Historical coverage
-Location
-Property characteristics
-Consistent observations
-Legal automated access
+Cobertura histórica
+Ubicación
+Características de la propiedad
+Observaciones consistentes
+Acceso automatizado legal
 ```
 
-has not yet been approved.
+El proyecto no usará scraping no autorizado como solución alternativa.
 
-The project will not use unauthorized scraping as a workaround.
-
-This domain may be reconsidered during Phase 2.
+Este dominio puede reconsiderarse durante la Fase 2.
 
 ---
 
-# 13. KPI-to-Source Traceability
+# 13. Trazabilidad entre KPI y fuentes
 
-The current mapping is:
+El mapeo actual es:
 
-| Domain | KPI Range | Primary Source | Status |
+| Dominio | Rango de KPI | Fuente principal | Estado |
 |---|---|---|---|
-| Inflation | INF-001–INF-004 | SRC-001 | MVP |
-| Inflation Groups | INF-006 | SRC-002 | MVP |
-| Core Inflation | INF-005 | SRC-003 | MVP |
-| Foreign Exchange | FX-001–FX-009 | SRC-004 | MVP |
-| Monetary Policy | MON-001–MON-005 | SRC-005 + SRC-001 | MVP |
-| Fuel | FUEL-001–FUEL-012 | SRC-006 | MVP |
-| International Oil | OIL-001–OIL-008 | SRC-015 | External Driver |
-| Oil/Fuel Relationships | REL-001–REL-004 | SRC-015 + SRC-006 | MVP / Phase 2 |
-| Consumer Prices | CON-001–CON-010 | SRC-007 + SRC-013 | Conditional |
-| Agricultural Prices | AGR-001–AGR-007 | SRC-009–SRC-013 | MVP |
-| Electricity | ENE-001–ENE-005 | SRC-014 | Phase 2 |
-| Housing | HOU-001 | SRC-016 | Deferred |
+| Inflación | INF-001–INF-004 | SRC-001 | MVP |
+| Grupos de inflación | INF-006 | SRC-002 | MVP |
+| Inflación subyacente | INF-005 | SRC-003 | MVP |
+| Tipo de cambio | FX-001–FX-009 | SRC-004 | MVP |
+| Política monetaria | MON-001–MON-005 | SRC-005 + SRC-001 | MVP |
+| Combustibles | FUEL-001–FUEL-012 | SRC-006 | MVP |
+| Petróleo internacional | OIL-001–OIL-008 | SRC-015 | Variable externa |
+| Relaciones petróleo/combustible | REL-001–REL-004 | SRC-015 + SRC-006 | MVP / Fase 2 |
+| Precios al consumidor | CON-001–CON-010 | SRC-007 + SRC-013 | Condicional |
+| Precios agrícolas | AGR-001–AGR-007 | SRC-009–SRC-013 | MVP |
+| Electricidad | ENE-001–ENE-005 | SRC-014 | Fase 2 |
+| Vivienda | HOU-001 | SRC-016 | Diferida |
 
 ---
 
-# 14. Data Ingestion Assessment
+# 14. Evaluación de la ingesta de datos
 
-Different sources will require different ingestion strategies.
+Cada fuente requerirá una estrategia de ingesta distinta.
 
-The platform should not force every dataset into the same ingestion mechanism.
+La plataforma no debe forzar todos los conjuntos de datos a un mismo mecanismo de ingesta.
 
-Potential patterns include:
+Los patrones potenciales incluyen:
 
 ```text
-Structured File
+Archivo estructurado
      ↓
-Scheduled Download
+Descarga programada
      ↓
-Bronze
+Bronce
 
-API / Structured Endpoint
+API / endpoint estructurado
      ↓
-Incremental Request
+Solicitud incremental
      ↓
-Bronze
+Bronce
 
-Periodic Publication
+Publicación periódica
      ↓
-New File Detection
+Detección de archivo nuevo
      ↓
-Bronze
+Bronce
 
 PDF
      ↓
-Document Retrieval
+Obtención del documento
      ↓
-Extraction
+Extracción
      ↓
-Validation
+Validación
      ↓
-Bronze / Staging
+Bronce / preparación (staging)
 ```
 
 ---
 
-## Preliminary Source Patterns
+## Patrones preliminares por fuente
 
-| Source | Preferred Input | Expected Pattern |
+| Fuente | Entrada preferida | Patrón esperado |
 |---|---|---|
-| BCRD CPI | Structured export | Scheduled ingestion |
-| BCRD FX | Excel / structured | Daily ingestion |
-| BCRD TPM | Structured series | Event-aware ingestion |
-| MICM Fuel | Publication / file | Weekly ingestion |
-| Pro Consumidor | CSV / JSON | Structured file ingestion |
-| Agriculture | XLSX / CSV | File ingestion |
-| International Oil | Structured data | Daily external-driver ingestion |
-| SIE | PDF | Document extraction — Phase 2 |
-| Housing | TBD | Deferred |
+| BCRD, IPC | Exportación estructurada | Ingesta programada |
+| BCRD, tipo de cambio | Excel / estructurado | Ingesta diaria |
+| BCRD, TPM | Serie estructurada | Ingesta sensible a eventos |
+| MICM, combustibles | Publicación / archivo | Ingesta semanal |
+| Pro Consumidor | CSV / JSON | Ingesta de archivo estructurado |
+| Agricultura | XLSX / CSV | Ingesta de archivo |
+| Petróleo internacional | Datos estructurados | Ingesta diaria de variable externa |
+| SIE | PDF | Extracción de documentos, Fase 2 |
+| Vivienda | Por definir | Diferida |
 
-These strategies remain preliminary until actual files are profiled.
+Estas estrategias siguen siendo preliminares hasta que se perfilen los archivos reales.
 
 ---
 
-# 15. MVP Source Decision
+# 15. Decisión de fuentes del MVP
 
-Based on business value, RD relevance, data availability, historical depth, and engineering effort, the recommended MVP is:
+Con base en el valor de negocio, la relevancia para RD, la disponibilidad de datos, la profundidad histórica y el esfuerzo de ingeniería, el MVP recomendado es:
 
 ```text
-RD ECONOMIC & FINANCIAL INTELLIGENCE PLATFORM
+PLATAFORMA DE INTELIGENCIA ECONÓMICA Y FINANCIERA DE RD
 
 MVP
 │
-├── Inflation & CPI
+├── Inflación e IPC
 │      └── BCRD
 │
-├── Foreign Exchange
+├── Tipo de cambio
 │      └── BCRD
 │
-├── Monetary Policy
+├── Política monetaria
 │      └── BCRD
 │
-├── Fuel Prices
+├── Precios de combustibles
 │      └── MICM
 │
-├── Consumer / Basic Basket
+├── Consumo / canasta básica
 │      └── Pro Consumidor
 │
-├── Agricultural Prices
-│      └── Ministry of Agriculture
+├── Precios agrícolas
+│      └── Ministerio de Agricultura
 │
-└── External Driver
+└── Variable externa
        └── WTI / Brent
 ```
 
 ---
 
-## Phase 2
+## Fase 2
 
 ```text
-Electricity
+Electricidad
     └── SIE
 
-Housing
-    └── Source TBD
+Vivienda
+    └── Fuente por definir
 
-Advanced Cross-Domain Analysis
+Análisis avanzado entre dominios
 ```
 
-This provides sufficient scope for a substantial end-to-end Data Engineering and Business Intelligence platform without unnecessarily increasing the first implementation phase.
+Esto ofrece un alcance suficiente para una plataforma sustancial de ingeniería de datos e inteligencia de negocios de extremo a extremo, sin aumentar innecesariamente la primera fase de implementación.
 
 ---
 
-# 16. Data Quality & Engineering Risks
+# 16. Riesgos de calidad de datos e ingeniería
 
-The source assessment identified several risks that must be tested during Data Profiling.
+La evaluación de fuentes identificó varios riesgos que deben probarse durante el perfilado de datos.
 
 ---
 
-## 16.1 Schema Changes
+## 16.1 Cambios de esquema
 
-Historical files may not always contain identical:
+Es posible que los archivos históricos no contengan siempre los mismos:
 
 ```text
-Column names
-Column order
-Data types
-Categories
-Units
-File structures
+Nombres de columnas
+Orden de columnas
+Tipos de datos
+Categorías
+Unidades
+Estructuras de archivo
 ```
 
 ---
 
-## 16.2 Product Naming
+## 16.2 Nombres de productos
 
-The same product may appear as:
+Un mismo producto puede aparecer como:
 
 ```text
 Platano
@@ -1297,117 +1301,117 @@ Platano Barahonero
 Plátano Barahonero
 ```
 
-Potential standardization will be required.
+Será necesaria una posible estandarización.
 
 ---
 
-## 16.3 Unit Standardization
+## 16.3 Estandarización de unidades
 
-Examples:
+Ejemplos:
 
 ```text
 lb
-pound
+libra
 kg
-unit
-dozen
-gallon
-liter
+unidad
+docena
+galón
+litro
 ```
 
-These cannot be blindly compared.
+Estas unidades no pueden compararse a ciegas.
 
-A canonical unit strategy will eventually be required.
+Eventualmente se necesitará una estrategia de unidad canónica.
 
 ---
 
-## 16.4 Missing Observations
+## 16.4 Observaciones faltantes
 
-Government publications may not contain observations for every expected period.
+Las publicaciones gubernamentales pueden no contener observaciones para todos los períodos esperados.
 
-Potential controls:
+Controles potenciales:
 
 ```text
-Missing date detection
-Missing publication alert
-Missing product observation
-Incomplete regional coverage
+Detección de fechas faltantes
+Alerta de publicación faltante
+Observación de producto faltante
+Cobertura regional incompleta
 ```
 
 ---
 
-## 16.5 Duplicates
+## 16.5 Duplicados
 
-Potential business keys must be evaluated.
+Deben evaluarse las posibles claves de negocio.
 
-Example:
+Ejemplo:
 
 ```text
-Date
+Fecha
 +
-Product
+Producto
 +
-Store
+Tienda
 +
-Location
+Ubicación
 +
-Presentation
+Presentación
 ```
 
-may form a logical key for some consumer datasets.
+puede formar una clave lógica en algunos conjuntos de datos de consumo.
 
-The actual key must be derived from the data.
+La clave real debe derivarse de los datos.
 
 ---
 
-## 16.6 Historical Taxonomy Changes
+## 16.6 Cambios históricos de taxonomía
 
-Categories may change over time.
+Las categorías pueden cambiar con el tiempo.
 
-Examples:
+Ejemplos:
 
 ```text
-CPI categories
-Agricultural product names
-Fuel categories
-Regional classifications
+Categorías del IPC
+Nombres de productos agrícolas
+Categorías de combustibles
+Clasificaciones regionales
 ```
 
-Historical standardization should preserve source lineage.
+La estandarización histórica debe conservar el linaje de la fuente.
 
 ---
 
-# 17. Preliminary Ingestion Strategy
+# 17. Estrategia preliminar de ingesta
 
-The eventual Databricks pipeline may follow:
+El eventual pipeline de Databricks puede seguir:
 
 ```text
-OFFICIAL SOURCES
+FUENTES OFICIALES
        ↓
-INGESTION
+INGESTA
        ↓
-BRONZE
+BRONCE
        ↓
-VALIDATION
+VALIDACIÓN
        ↓
-SILVER
+PLATA
        ↓
-GOLD
+ORO
        ↓
 DATABRICKS SQL
        ↓
 POWER BI
 ```
 
-However, ingestion mechanisms will vary by source.
+Sin embargo, los mecanismos de ingesta variarán según la fuente.
 
 ---
 
-## 17.1 Bronze Principle
+## 17.1 Principio de Bronce
 
-Bronze should preserve the original source as closely as practical.
+Bronce debe conservar la fuente original lo más fielmente posible.
 
-Potential metadata:
+Metadatos potenciales:
 
 ```text
 source_id
@@ -1420,34 +1424,34 @@ batch_id
 ingestion_status
 ```
 
-Business transformations should generally not occur in Bronze.
+En general, no deben ocurrir transformaciones de negocio en Bronce.
 
 ---
 
-## 17.2 Silver Responsibilities
+## 17.2 Responsabilidades de Plata
 
-Silver will eventually handle:
+Plata se encargará eventualmente de:
 
 ```text
-Schema normalization
-Data type enforcement
-Date normalization
-Product normalization
-Unit standardization
-Duplicate handling
-Null handling
-Category mapping
-Geographic normalization
-Data-quality validation
+Normalización de esquemas
+Aplicación de tipos de datos
+Normalización de fechas
+Normalización de productos
+Estandarización de unidades
+Manejo de duplicados
+Manejo de nulos
+Mapeo de categorías
+Normalización geográfica
+Validación de calidad de datos
 ```
 
 ---
 
-## 17.3 Gold Responsibilities
+## 17.3 Responsabilidades de Oro
 
-Gold will contain business-ready analytical metrics.
+Oro contendrá métricas analíticas listas para el negocio.
 
-Candidate datasets currently include:
+Los conjuntos de datos candidatos actuales incluyen:
 
 ```text
 gold.inflation_metrics
@@ -1460,20 +1464,20 @@ gold.external_oil_metrics
 gold.economic_relationship_metrics
 ```
 
-Phase 2 candidates:
+Candidatos de la Fase 2:
 
 ```text
 gold.energy_price_metrics
 gold.housing_price_metrics
 ```
 
-These remain conceptual until profiling and data modeling are completed.
+Siguen siendo conceptuales hasta que se completen el perfilado y el modelado de datos.
 
 ---
 
-# 18. Source Governance
+# 18. Gobernanza de las fuentes
 
-Each source should eventually maintain metadata such as:
+Cada fuente debe mantener eventualmente metadatos como:
 
 ```text
 source_id
@@ -1491,301 +1495,303 @@ active_flag
 last_successful_ingestion
 ```
 
-Potential future metadata table:
+Posible tabla de metadatos futura:
 
 ```text
 metadata.data_sources
 ```
 
-This will allow pipelines to maintain traceability from source to analytical output.
+Esto permitirá a los pipelines mantener la trazabilidad desde la fuente hasta el resultado analítico.
 
 ---
 
-## 18.1 External Driver Governance
+## 18.1 Gobernanza de variables externas
 
-External sources require:
+Las fuentes externas requieren:
 
 ```text
-Source Role = External Driver
+Rol de la fuente = Variable externa
 ```
 
-and must have:
+y deben tener:
 
 ```text
-Linked Dominican KPI
+KPI dominicano vinculado
         +
-Documented analytical purpose
+Propósito analítico documentado
 ```
 
-Otherwise they should not be included.
+De lo contrario, no deben incluirse.
 
 ---
 
-# 19. Data Profiling Requirements
+# 19. Requerimientos de perfilado de datos
 
-The completion of Source Assessment does **not** mean the physical datasets have been fully validated.
+Completar la evaluación de fuentes **no** significa que los conjuntos de datos físicos se hayan validado por completo.
 
-The next technical activity is:
+La siguiente actividad técnica es:
 
-# Data Profiling
+# Perfilado de datos
 
-Actual source files must be downloaded and inspected.
+Se deben descargar e inspeccionar los archivos reales de las fuentes.
 
-For each dataset, profiling should evaluate:
+Para cada conjunto de datos, el perfilado debe evaluar:
 
-### Schema
+### Esquema
 
 ```text
-Column names
-Column count
-Data types
-Column order
-Nested structures
+Nombres de columnas
+Cantidad de columnas
+Tipos de datos
+Orden de columnas
+Estructuras anidadas
 ```
 
-### Completeness
+### Completitud
 
 ```text
-Row count
-Null count
-Missing periods
-Missing categories
+Cantidad de filas
+Cantidad de nulos
+Períodos faltantes
+Categorías faltantes
 ```
 
-### Uniqueness
+### Unicidad
 
 ```text
-Duplicate rows
-Candidate business keys
-Duplicate observations
+Filas duplicadas
+Claves de negocio candidatas
+Observaciones duplicadas
 ```
 
-### Temporal Coverage
+### Cobertura temporal
 
 ```text
-Minimum date
-Maximum date
-Missing dates
-Frequency consistency
+Fecha mínima
+Fecha máxima
+Fechas faltantes
+Consistencia de la frecuencia
 ```
 
-### Numerical Validation
+### Validación numérica
 
 ```text
-Minimum value
-Maximum value
-Average
-Median
-Standard deviation
-Outliers
-Negative values
-Unexpected zero values
+Valor mínimo
+Valor máximo
+Promedio
+Mediana
+Desviación estándar
+Valores atípicos
+Valores negativos
+Ceros inesperados
 ```
 
-### Categorical Validation
+### Validación categórica
 
 ```text
-Distinct products
-Distinct regions
-Distinct stores
-Distinct fuel types
-Distinct CPI categories
-Distinct units
+Productos distintos
+Regiones distintas
+Tiendas distintas
+Tipos de combustible distintos
+Categorías del IPC distintas
+Unidades distintas
 ```
 
-### Standardization Requirements
+### Requerimientos de estandarización
 
 ```text
-Date normalization
-Text normalization
-Product normalization
-Unit conversion
-Location normalization
-Category mapping
+Normalización de fechas
+Normalización de texto
+Normalización de productos
+Conversión de unidades
+Normalización de ubicaciones
+Mapeo de categorías
 ```
 
 ---
 
-# 20. Definition of Done
+# 20. Definición de terminado
 
-The Data Source Assessment is considered complete for the Data Discovery stage when:
+La evaluación de fuentes de datos se considerará completa para la etapa de descubrimiento de datos cuando:
 
-- Candidate sources have been identified.
-- Geographic scope has been classified.
-- Domestic and external sources are separated.
-- Each source has a defined analytical role.
-- Sources are mapped to KPIs.
-- Historical coverage has been assessed at a preliminary level.
-- Expected update frequency is documented.
-- Expected granularity is documented.
-- Available formats have been assessed.
-- Automation potential has been evaluated.
-- Major engineering risks have been identified.
-- MVP / Phase 2 decisions have been documented.
-- External drivers have documented justification.
-- Unsupported sources have been deferred rather than artificially incorporated.
-- The detailed Excel assessment exists.
-- The GitHub-readable Markdown assessment exists.
-- Datasets requiring physical profiling have been identified.
+- Se hayan identificado las fuentes candidatas.
+- Se haya clasificado el alcance geográfico.
+- Se separen las fuentes domésticas de las externas.
+- Cada fuente tenga un rol analítico definido.
+- Las fuentes estén mapeadas a KPI.
+- La cobertura histórica se haya evaluado de forma preliminar.
+- Se documente la frecuencia de actualización esperada.
+- Se documente la granularidad esperada.
+- Se hayan evaluado los formatos disponibles.
+- Se haya evaluado el potencial de automatización.
+- Se hayan identificado los principales riesgos de ingeniería.
+- Se documenten las decisiones de MVP / Fase 2.
+- Las variables externas tengan una justificación documentada.
+- Las fuentes no respaldadas se hayan diferido en lugar de incorporarse artificialmente.
+- Exista la evaluación detallada en Excel.
+- Exista la evaluación en Markdown legible en GitHub.
+- Se hayan identificado los conjuntos de datos que requieren perfilado físico.
 
 ---
 
-# 21. Next Steps
+# 21. Próximos pasos
 
-The project has now progressed through:
+El proyecto ha avanzado por:
 
 ```text
-01 — Business Requirements Document
-              COMPLETE
+01 — Documento de requerimientos de negocio
+              COMPLETO
                   ↓
-02 — Project Charter
-              COMPLETE
+02 — Acta del proyecto
+              COMPLETO
                   ↓
-03 — Business Questions & KPI Catalog
-              COMPLETE
+03 — Preguntas de negocio y catálogo de KPI
+              COMPLETO
                   ↓
-04 — Data Source Assessment
-              COMPLETE
+04 — Evaluación de fuentes de datos
+              COMPLETO
                   ↓
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-DATA PROFILING
-              NEXT
+PERFILADO DE DATOS
+              SIGUIENTE
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
                   ↓
-05 — Data Dictionary
+05 — Diccionario de datos
                   ↓
-06 — Source-to-Target Mapping
+06 — Mapeo de origen a destino
                   ↓
-07 — Solution Architecture
+07 — Arquitectura de la solución
                   ↓
-08 — Data Model
+08 — Modelo de datos
                   ↓
-09 — Data Quality Rules & Data Contracts
+09 — Reglas de calidad de datos y contratos de datos
                   ↓
-10 — Databricks Environment Setup
+10 — Configuración del entorno Databricks
                   ↓
-11 — Bronze Layer
+11 — Capa Bronce
                   ↓
-12 — Silver Layer
+12 — Capa Plata
                   ↓
-13 — Gold Layer
+13 — Capa Oro
                   ↓
-14 — Databricks Workflows
+14 — Flujos de trabajo de Databricks
                   ↓
-15 — Monitoring & Data Quality
+15 — Monitoreo y calidad de datos
                   ↓
 16 — Databricks SQL
                   ↓
-17 — Databricks Dashboard
+17 — Panel de Databricks
                   ↓
 18 — Power BI
                   ↓
-19 — Testing & Validation
+19 — Pruebas y validación
                   ↓
-20 — Business Insights
+20 — Hallazgos de negocio
                   ↓
-21 — Portfolio Publication
+21 — Publicación del portafolio
 ```
+
+> **Nota:** esta secuencia refleja el plan original de la fase de descubrimiento. El perfilado, la ingeniería y el análisis ya se completaron; el estado actual está en el [README del proyecto](README.md).
 
 ---
 
-## Immediate Next Activity
+## Siguiente actividad inmediata
 
-The next activity is **Data Profiling**.
+La siguiente actividad es el **perfilado de datos**.
 
-The recommended profiling order is:
+El orden de perfilado recomendado es:
 
 ```text
 1. BCRD — USD/DOP
-2. BCRD — CPI
-3. BCRD — Monetary Policy Rate
-4. MICM — Fuel Prices
-5. Pro Consumidor — Consumer Prices
-6. Ministry of Agriculture — Agricultural Prices
-7. WTI / Brent — External Driver
+2. BCRD — IPC
+3. BCRD — Tasa de política monetaria
+4. MICM — Precios de combustibles
+5. Pro Consumidor — Precios al consumidor
+6. Ministerio de Agricultura — Precios agrícolas
+7. WTI / Brent — Variable externa
 ```
 
-The first profiling exercise should use **USD/DOP** because it provides a relatively clear and manageable dataset for establishing the profiling methodology that will later be reused across more complex sources.
+El primer ejercicio de perfilado debe usar **USD/DOP**, porque ofrece un conjunto de datos relativamente claro y manejable para establecer la metodología de perfilado que luego se reutilizará en las fuentes más complejas.
 
-For every source, the project should:
+Para cada fuente, el proyecto debe:
 
 ```text
-Download Actual Dataset
+Descargar el conjunto de datos real
         ↓
-Preserve Raw File
+Conservar el archivo original
         ↓
-Inspect Structure
+Inspeccionar la estructura
         ↓
-Profile Data
+Perfilar los datos
         ↓
-Document Findings
+Documentar los hallazgos
         ↓
-Define Candidate Business Key
+Definir la clave de negocio candidata
         ↓
-Define Data Quality Rules
+Definir las reglas de calidad de datos
         ↓
-Update Source Assessment
+Actualizar la evaluación de fuentes
         ↓
-Feed Data Dictionary
+Alimentar el diccionario de datos
 ```
 
-Only after profiling the actual datasets should the project finalize Bronze and Silver table designs.
+Solo después de perfilar los conjuntos de datos reales debe el proyecto cerrar el diseño de las tablas Bronce y Plata.
 
 ---
 
-# Document History
+# Historial del documento
 
-| Version | Date | Description | Author |
+| Versión | Fecha | Descripción | Autor |
 |---|---|---|---|
-| **1.0** | September 2026 | Initial Data Source Assessment | Stanly Fernandez |
+| **1.0** | Septiembre de 2026 | Versión inicial de la evaluación de fuentes de datos | Stanly Fernandez |
 
 ---
 
-# Related Project Documentation
+# Documentación relacionada del proyecto
 
-| Document | Format | Status |
+| Documento | Formato | Estado |
 |---|---|---|
-| `01_Business_Requirements_Document` | DOCX / Markdown | Complete |
-| `02_Project_Charter` | DOCX / Markdown | Complete |
-| `03_Business_Questions_KPI_Catalog` | XLSX / Markdown | Complete |
-| `04_Data_Source_Assessment` | XLSX / Markdown | Complete |
-| `05_Data_Dictionary` | TBD | Planned |
-| `06_Source_to_Target_Mapping` | TBD | Planned |
-| `07_Solution_Architecture` | TBD | Planned |
-| `08_Data_Model` | TBD | Planned |
-| `09_Data_Quality_Rules` | TBD | Planned |
+| `01_Business_Requirements_Document` | DOCX / Markdown | Completo |
+| `02_Project_Charter` | DOCX / Markdown | Completo |
+| `03_Business_Questions_KPI_Catalog` | XLSX / Markdown | Completo |
+| `04_Data_Source_Assessment` | XLSX / Markdown | Completo |
+| `05_Data_Dictionary` | Por definir | Planificado |
+| `06_Source_to_Target_Mapping` | Por definir | Planificado |
+| `07_Solution_Architecture` | Por definir | Planificado |
+| `08_Data_Model` | Por definir | Planificado |
+| `09_Data_Quality_Rules` | Por definir | Planificado |
 
 ---
 
-# Engineering Principle
+# Principio de ingeniería
 
-> **Do not design pipelines around assumptions. Design pipelines around validated data.**
+> **No diseñes pipelines alrededor de suposiciones. Diseña pipelines alrededor de datos validados.**
 
-The project therefore follows:
+Por eso el proyecto sigue:
 
 ```text
-Business Requirements
+Requerimientos de negocio
         ↓
-Business Questions
+Preguntas de negocio
         ↓
-KPIs
+KPI
         ↓
-Source Assessment
+Evaluación de fuentes
         ↓
-Actual Data Profiling
+Perfilado de datos reales
         ↓
-Data Contract
+Contrato de datos
         ↓
-Architecture
+Arquitectura
         ↓
-Engineering
+Ingeniería
         ↓
-Analytics
+Analítica
 ```
 
-This ensures that the technical implementation remains directly connected to measurable business requirements and validated source data.
+Esto asegura que la implementación técnica siga conectada directamente con requerimientos de negocio medibles y con datos de origen validados.
 
 ---
 
 **RD Economic & Financial Intelligence Platform**  
-*End-to-End Data Engineering & Business Intelligence Portfolio Project*
+*Proyecto de portafolio de ingeniería de datos e inteligencia de negocios de extremo a extremo*
