@@ -1,1046 +1,1050 @@
-# Business Requirements Document
+<p align="center"><b>Español</b> · <a href="01_Business_Requirements_Document.en.md">English</a></p>
 
-## RD Economic & Financial Intelligence Platform
+# Documento de requerimientos de negocio
 
-> **End-to-End Databricks Lakehouse Platform for Economic, Financial, Inflation, and Cost-of-Living Analytics in the Dominican Republic**
+## Plataforma de Inteligencia Económica y Financiera de la República Dominicana
+
+> **Plataforma Lakehouse de Databricks de punta a punta para la analítica económica, financiera, de inflación y de costo de vida en la República Dominicana**
 
 ---
 
-## Document Information
+## Información del documento
 
-| Attribute | Details |
+| Atributo | Detalle |
 |---|---|
-| **Project Name** | RD Economic & Financial Intelligence Platform |
-| **Document Type** | Business Requirements Document (BRD) |
-| **Document Version** | 1.0 |
-| **Status** | Draft |
-| **Project Start** | September 2026 |
-| **Project Type** | Data Engineering & Business Intelligence Case Study |
-| **Target Platform** | Databricks |
-| **Architecture Approach** | Lakehouse / Medallion Architecture |
-| **Geographic Scope** | Dominican Republic |
-| **Project Owner** | Stanly Fernandez |
-| **Repository** | `rd-economic-financial-intelligence` |
+| **Nombre del proyecto** | Plataforma de Inteligencia Económica y Financiera de la República Dominicana (*RD Economic & Financial Intelligence Platform*) |
+| **Tipo de documento** | Documento de requerimientos de negocio (BRD) |
+| **Versión del documento** | 1.0 |
+| **Estado** | Borrador |
+| **Inicio del proyecto** | Septiembre de 2026 |
+| **Tipo de proyecto** | Caso de estudio de ingeniería de datos e inteligencia de negocios |
+| **Plataforma objetivo** | Databricks |
+| **Enfoque de arquitectura** | Lakehouse / arquitectura Medallion |
+| **Alcance geográfico** | República Dominicana |
+| **Responsable del proyecto** | Stanly Fernández |
+| **Repositorio** | `rd-economic-financial-intelligence` |
 
 ---
 
-## Table of Contents
+## Tabla de contenido
 
-1. [Executive Summary](#1-executive-summary)
-2. [Business Problem](#2-business-problem)
-3. [Business Objective](#3-business-objective)
-4. [Project Goals](#4-project-goals)
-5. [Target Users and Stakeholders](#5-target-users-and-stakeholders)
-6. [Business Domains](#6-business-domains)
-7. [Key Business Questions](#7-key-business-questions)
-8. [High-Level KPIs](#8-high-level-kpis)
-9. [Functional Requirements](#9-functional-requirements)
-10. [Non-Functional Requirements](#10-non-functional-requirements)
-11. [Data Refresh Requirements](#11-data-refresh-requirements)
-12. [High-Level Deliverables](#12-high-level-deliverables)
-13. [Project Scope](#13-project-scope)
-14. [Assumptions](#14-assumptions)
-15. [Constraints](#15-constraints)
-16. [Success Criteria](#16-success-criteria)
-17. [Project Phases](#17-project-phases)
-18. [Requirements Traceability](#18-requirements-traceability)
-19. [Document Approval](#19-document-approval)
-20. [Next Steps](#20-next-steps)
+1. [Resumen ejecutivo](#1-resumen-ejecutivo)
+2. [Problema de negocio](#2-problema-de-negocio)
+3. [Objetivo de negocio](#3-objetivo-de-negocio)
+4. [Metas del proyecto](#4-metas-del-proyecto)
+5. [Usuarios y partes interesadas](#5-usuarios-y-partes-interesadas)
+6. [Dominios de negocio](#6-dominios-de-negocio)
+7. [Preguntas de negocio clave](#7-preguntas-de-negocio-clave)
+8. [KPI de alto nivel](#8-kpi-de-alto-nivel)
+9. [Requerimientos funcionales](#9-requerimientos-funcionales)
+10. [Requerimientos no funcionales](#10-requerimientos-no-funcionales)
+11. [Requerimientos de actualización de datos](#11-requerimientos-de-actualización-de-datos)
+12. [Entregables de alto nivel](#12-entregables-de-alto-nivel)
+13. [Alcance del proyecto](#13-alcance-del-proyecto)
+14. [Supuestos](#14-supuestos)
+15. [Restricciones](#15-restricciones)
+16. [Criterios de éxito](#16-criterios-de-éxito)
+17. [Fases del proyecto](#17-fases-del-proyecto)
+18. [Trazabilidad de requerimientos](#18-trazabilidad-de-requerimientos)
+19. [Aprobación del documento](#19-aprobación-del-documento)
+20. [Próximos pasos](#20-próximos-pasos)
 
----
-
-# 1. Executive Summary
-
-The **RD Economic & Financial Intelligence Platform** is an end-to-end Data Engineering and Business Intelligence initiative designed to centralize, process, analyze, and visualize key economic, financial, monetary, energy, consumer-price, and cost-of-living indicators for the Dominican Republic.
-
-Economic information relevant to households, businesses, analysts, and decision-makers is currently distributed across multiple institutions, websites, files, reports, and publication formats.
-
-The proposed platform will consolidate selected data sources into a centralized **Databricks Lakehouse**, where data will be ingested, validated, standardized, transformed, and prepared for analytical consumption.
-
-The platform is expected to support:
-
-- Historical economic analysis
-- Inflation monitoring
-- Foreign exchange analysis
-- Monetary policy analysis
-- Fuel and international oil analysis
-- Consumer-price monitoring
-- Agricultural-price analysis
-- Energy-cost analysis
-- Cost-of-living analysis
-- Cross-domain economic analysis
-
-The final solution will provide curated analytical datasets for **Databricks SQL**, interactive dashboards, and **Power BI**.
+> Este documento es el de la fase inicial de descubrimiento de negocio (septiembre de 2026) y se conserva como se redactó entonces. El estado actual de la implementación está en el [índice de la documentación](README.md).
 
 ---
 
-# 2. Business Problem
+# 1. Resumen ejecutivo
 
-Economic and financial information related to the Dominican Republic is distributed across multiple independent sources.
+La **Plataforma de Inteligencia Económica y Financiera de la República Dominicana** es una iniciativa de ingeniería de datos e inteligencia de negocios de punta a punta, diseñada para centralizar, procesar, analizar y visualizar los principales indicadores económicos, financieros, monetarios, energéticos, de precios al consumidor y de costo de vida de la República Dominicana.
 
-These sources may differ in:
+La información económica relevante para hogares, empresas, analistas y tomadores de decisiones está hoy repartida entre varias instituciones, sitios web, archivos, informes y formatos de publicación.
 
-- Publication format
-- Historical coverage
-- Update frequency
-- Data granularity
-- Measurement units
-- Geographic coverage
-- Naming conventions
-- Data structures
-- Access methods
+La plataforma propuesta consolidará fuentes de datos seleccionadas en un **Lakehouse de Databricks** centralizado, donde los datos se ingerirán, validarán, estandarizarán, transformarán y prepararán para el consumo analítico.
 
-For example, an analyst attempting to understand the evolution of the Dominican cost of living may need to independently obtain information about:
+Se espera que la plataforma apoye:
 
-- Inflation
-- Exchange rates
-- Monetary policy
-- Fuel prices
-- International oil prices
-- Consumer products
-- Agricultural products
-- Electricity
-- Housing
+- El análisis económico histórico
+- El monitoreo de la inflación
+- El análisis del tipo de cambio
+- El análisis de la política monetaria
+- El análisis de combustibles y petróleo internacional
+- El monitoreo de precios al consumidor
+- El análisis de precios agrícolas
+- El análisis de costos de energía
+- El análisis del costo de vida
+- El análisis económico entre dominios
 
-The absence of a centralized analytical layer makes it more difficult to compare these variables consistently over time.
-
-The business problem can therefore be summarized as:
-
-> **Economic and cost-of-living information for the Dominican Republic is fragmented across multiple sources, limiting efficient historical analysis, cross-domain comparison, and centralized monitoring.**
+La solución final ofrecerá conjuntos de datos analíticos curados para **Databricks SQL**, paneles interactivos y **Power BI**.
 
 ---
 
-# 3. Business Objective
+# 2. Problema de negocio
 
-The primary business objective is to create a centralized economic intelligence platform capable of transforming fragmented public and external data into reliable, structured, and reusable analytical information.
+La información económica y financiera de la República Dominicana está repartida entre varias fuentes independientes.
 
-The platform should enable users to:
+Estas fuentes pueden diferir en:
 
-- Monitor important economic indicators.
-- Analyze historical trends.
-- Compare economic variables.
-- Identify significant price movements.
-- Evaluate inflationary pressures.
-- Monitor foreign exchange movements.
-- Analyze fuel and international oil markets.
-- Evaluate selected cost-of-living components.
-- Identify seasonality and volatility.
-- Produce consistent economic KPIs.
-- Consume analytical information through interactive dashboards.
+- Formato de publicación
+- Cobertura histórica
+- Frecuencia de actualización
+- Granularidad de los datos
+- Unidades de medida
+- Cobertura geográfica
+- Convenciones de nombres
+- Estructuras de datos
+- Métodos de acceso
 
----
+Por ejemplo, un analista que quiera entender la evolución del costo de vida dominicano puede tener que obtener por separado información sobre:
 
-# 4. Project Goals
+- Inflación
+- Tipo de cambio
+- Política monetaria
+- Precios de combustibles
+- Precios internacionales del petróleo
+- Productos de consumo
+- Productos agrícolas
+- Electricidad
+- Vivienda
 
-The project has the following high-level goals:
+La falta de una capa analítica centralizada dificulta comparar estas variables de manera consistente a lo largo del tiempo.
 
-1. Identify relevant and reliable economic data sources.
+Por lo tanto, el problema de negocio puede resumirse así:
 
-2. Centralize selected datasets within a Databricks Lakehouse.
-
-3. Preserve historical observations.
-
-4. Standardize heterogeneous datasets.
-
-5. Implement a scalable Medallion Architecture.
-
-6. Develop automated ingestion processes where technically possible.
-
-7. Implement data-quality validation.
-
-8. Create reusable analytical datasets.
-
-9. Define and calculate standardized economic KPIs.
-
-10. Enable cross-domain economic analysis.
-
-11. Automate recurring data-processing workflows.
-
-12. Develop Databricks SQL analytical capabilities.
-
-13. Develop interactive Databricks dashboards.
-
-14. Develop Power BI dashboards.
-
-15. Maintain technical and business documentation.
-
-16. Create a reproducible end-to-end Data Engineering portfolio project.
+> **La información económica y de costo de vida de la República Dominicana está fragmentada en varias fuentes, lo que limita el análisis histórico eficiente, la comparación entre dominios y el monitoreo centralizado.**
 
 ---
 
-# 5. Target Users and Stakeholders
+# 3. Objetivo de negocio
 
-The platform is designed as a portfolio case study; therefore, the following represent potential users rather than confirmed organizational stakeholders.
+El objetivo de negocio principal es crear una plataforma de inteligencia económica centralizada, capaz de transformar datos públicos y externos fragmentados en información analítica confiable, estructurada y reutilizable.
 
-| User / Stakeholder | Primary Need |
+La plataforma debe permitir a los usuarios:
+
+- Monitorear indicadores económicos importantes.
+- Analizar tendencias históricas.
+- Comparar variables económicas.
+- Identificar movimientos de precios significativos.
+- Evaluar presiones inflacionarias.
+- Monitorear los movimientos del tipo de cambio.
+- Analizar los mercados de combustibles y de petróleo internacional.
+- Evaluar componentes seleccionados del costo de vida.
+- Identificar estacionalidad y volatilidad.
+- Producir KPI económicos consistentes.
+- Consumir la información analítica mediante paneles interactivos.
+
+---
+
+# 4. Metas del proyecto
+
+El proyecto tiene las siguientes metas de alto nivel:
+
+1. Identificar fuentes de datos económicos relevantes y confiables.
+
+2. Centralizar los conjuntos de datos seleccionados en un Lakehouse de Databricks.
+
+3. Preservar las observaciones históricas.
+
+4. Estandarizar conjuntos de datos heterogéneos.
+
+5. Implementar una arquitectura Medallion escalable.
+
+6. Desarrollar procesos de ingesta automatizados donde sea técnicamente posible.
+
+7. Implementar la validación de calidad de datos.
+
+8. Crear conjuntos de datos analíticos reutilizables.
+
+9. Definir y calcular KPI económicos estandarizados.
+
+10. Habilitar el análisis económico entre dominios.
+
+11. Automatizar los flujos de trabajo recurrentes de procesamiento de datos.
+
+12. Desarrollar capacidades analíticas con Databricks SQL.
+
+13. Desarrollar paneles interactivos de Databricks.
+
+14. Desarrollar paneles de Power BI.
+
+15. Mantener la documentación técnica y de negocio.
+
+16. Crear un proyecto de portafolio de ingeniería de datos de punta a punta y reproducible.
+
+---
+
+# 5. Usuarios y partes interesadas
+
+La plataforma está diseñada como un caso de estudio de portafolio; por lo tanto, lo siguiente representa usuarios potenciales y no partes interesadas organizacionales confirmadas.
+
+| Usuario / parte interesada | Necesidad principal |
 |---|---|
-| **Executive / Decision Maker** | High-level economic overview |
-| **Economic Analyst** | Macroeconomic trends and historical analysis |
-| **Financial Analyst** | FX, interest rates, monetary indicators |
-| **Banking Analyst** | Monetary and financial conditions |
-| **Risk Analyst** | Volatility and economic-risk indicators |
-| **Business Analyst** | Business trends and KPI interpretation |
-| **Data Analyst** | Clean analytical datasets |
-| **BI Analyst** | Reporting and dashboard datasets |
-| **Data Engineer** | Reliable data pipelines and data models |
-| **Data Architect** | Scalable architecture and governance |
+| **Ejecutivo / tomador de decisiones** | Visión económica general de alto nivel |
+| **Analista económico** | Tendencias macroeconómicas y análisis histórico |
+| **Analista financiero** | Tipo de cambio, tasas de interés, indicadores monetarios |
+| **Analista bancario** | Condiciones monetarias y financieras |
+| **Analista de riesgo** | Volatilidad e indicadores de riesgo económico |
+| **Analista de negocio** | Tendencias de negocio e interpretación de KPI |
+| **Analista de datos** | Conjuntos de datos analíticos limpios |
+| **Analista de BI** | Conjuntos de datos para informes y paneles |
+| **Ingeniero de datos** | Pipelines y modelos de datos confiables |
+| **Arquitecto de datos** | Arquitectura escalable y gobernanza |
 
 ---
 
-# 6. Business Domains
+# 6. Dominios de negocio
 
-## 6.1 Inflation & Consumer Price Index
+## 6.1 Inflación e Índice de Precios al Consumidor
 
-The platform should support analysis of:
+La plataforma debe permitir analizar:
 
-- Consumer Price Index (CPI)
-- Monthly inflation
-- Year-over-year inflation
-- Year-to-date inflation
-- Core inflation, where available
-- Inflation by expenditure group
-- Historical inflation trends
+- Índice de Precios al Consumidor (IPC)
+- Inflación mensual
+- Inflación interanual
+- Inflación acumulada del año
+- Inflación subyacente, donde esté disponible
+- Inflación por grupo de gasto
+- Tendencias históricas de inflación
 
-Potential analysis should allow users to identify which categories are experiencing the greatest price changes.
-
----
-
-## 6.2 Foreign Exchange
-
-The platform should support analysis of relevant foreign exchange indicators.
-
-Potential variables include:
-
-- USD/DOP exchange rate
-- Buy rate
-- Sell rate
-- EUR/DOP where reliable information is available
-- Daily changes
-- Monthly changes
-- Year-over-year changes
-- Year-to-date changes
-- Moving averages
-- Historical highs and lows
-- Dominican peso appreciation/depreciation
+El análisis potencial debe permitir identificar qué categorías están experimentando los mayores cambios de precios.
 
 ---
 
-## 6.3 Monetary & Financial Indicators
+## 6.2 Tipo de cambio
 
-The platform should support analysis of selected monetary and financial indicators.
+La plataforma debe permitir analizar indicadores relevantes del tipo de cambio.
 
-Potential indicators include:
+Las variables potenciales incluyen:
 
-- Monetary Policy Rate
-- Interest rates
-- Policy-rate changes
-- Basis-point movements
-- Monetary policy trends
-- Monetary Policy Rate versus inflation
-- Real policy-rate proxy
-
-Additional indicators may be incorporated depending on data availability and business relevance.
-
----
-
-## 6.4 Fuel Market
-
-The platform should support historical analysis of Dominican fuel prices.
-
-Potential fuel categories include:
-
-- Premium gasoline
-- Regular gasoline
-- Premium diesel
-- Regular diesel
-- LPG
-- Natural gas
-- Other relevant fuel products
-
-Potential analytical metrics include:
-
-- Current price
-- Previous-period price
-- Weekly price change
-- Weekly percentage change
-- Monthly percentage change
-- Year-over-year percentage change
-- Year-to-date percentage change
-- Moving averages
-- Historical highs
-- Historical lows
-- Price volatility
+- Tipo de cambio USD/DOP
+- Tasa de compra
+- Tasa de venta
+- EUR/DOP, donde haya información confiable
+- Variaciones diarias
+- Variaciones mensuales
+- Variaciones interanuales
+- Variaciones acumuladas del año
+- Medias móviles
+- Máximos y mínimos históricos
+- Apreciación y depreciación del peso dominicano
 
 ---
 
-## 6.5 International Oil Market
+## 6.3 Indicadores monetarios y financieros
 
-The platform should incorporate selected international oil benchmarks.
+La plataforma debe permitir analizar indicadores monetarios y financieros seleccionados.
 
-Initial benchmarks include:
+Los indicadores potenciales incluyen:
+
+- Tasa de política monetaria
+- Tasas de interés
+- Cambios en la tasa de política
+- Movimientos en puntos básicos
+- Tendencias de la política monetaria
+- Tasa de política monetaria frente a la inflación
+- Aproximación de la tasa de política real
+
+Se podrán incorporar indicadores adicionales según la disponibilidad de datos y la relevancia para el negocio.
+
+---
+
+## 6.4 Mercado de combustibles
+
+La plataforma debe permitir el análisis histórico de los precios de los combustibles dominicanos.
+
+Las categorías potenciales de combustible incluyen:
+
+- Gasolina premium
+- Gasolina regular
+- Gasoil premium
+- Gasoil regular
+- GLP
+- Gas natural
+- Otros productos combustibles relevantes
+
+Las métricas analíticas potenciales incluyen:
+
+- Precio actual
+- Precio del período anterior
+- Variación semanal del precio
+- Variación porcentual semanal
+- Variación porcentual mensual
+- Variación porcentual interanual
+- Variación porcentual acumulada del año
+- Medias móviles
+- Máximos históricos
+- Mínimos históricos
+- Volatilidad del precio
+
+---
+
+## 6.5 Mercado internacional del petróleo
+
+La plataforma debe incorporar referencias internacionales del petróleo seleccionadas.
+
+Las referencias iniciales son:
 
 - West Texas Intermediate (WTI)
-- Brent crude oil
+- Petróleo crudo Brent
 
-The platform should enable comparison between international oil prices and Dominican fuel prices.
+La plataforma debe permitir comparar los precios internacionales del petróleo con los precios de los combustibles dominicanos.
 
-Potential analytical relationships include:
+Las relaciones analíticas potenciales incluyen:
 
-- WTI versus domestic fuel prices
-- Brent versus domestic fuel prices
-- Oil-price changes versus fuel-price changes
-- Lagged relationships between international oil and local fuel prices
-- Interaction between international oil prices and USD/DOP
-
----
-
-## 6.6 Basic Household Basket & Consumer Products
-
-Where sufficiently granular and reliable information is available, the platform should support consumer-product analysis.
-
-Potential attributes include:
-
-- Product
-- Category
-- Subcategory
-- Brand
-- Presentation
-- Quantity
-- Unit of measure
-- Price
-- Store or establishment
-- Municipality
-- Province
-- Region
-- Collection date
-
-Potential analysis includes:
-
-- Average price
-- Median price
-- Minimum price
-- Maximum price
-- Monthly change
-- Year-over-year change
-- Year-to-date change
-- Price volatility
-- Seasonality
-- Geographic price differences
+- WTI frente a los precios locales de combustibles
+- Brent frente a los precios locales de combustibles
+- Cambios en el precio del petróleo frente a cambios en el precio de los combustibles
+- Relaciones con rezago entre el petróleo internacional y los precios locales de combustibles
+- Interacción entre los precios internacionales del petróleo y el USD/DOP
 
 ---
 
-## 6.7 Agricultural Products
+## 6.6 Canasta básica del hogar y productos de consumo
 
-The platform should evaluate the availability of agricultural-price information.
+Donde exista información suficientemente detallada y confiable, la plataforma debe permitir el análisis de productos de consumo.
 
-Potential products include:
+Los atributos potenciales incluyen:
 
-- Rice
-- Plantains
-- Bananas
-- Chicken
-- Eggs
-- Beans
-- Potatoes
-- Tomatoes
-- Onions
-- Garlic
-- Other relevant products
+- Producto
+- Categoría
+- Subcategoría
+- Marca
+- Presentación
+- Cantidad
+- Unidad de medida
+- Precio
+- Tienda o establecimiento
+- Municipio
+- Provincia
+- Región
+- Fecha de recolección
 
-Potential analysis includes:
+El análisis potencial incluye:
 
-- Historical price trends
-- Monthly changes
-- Annual changes
-- Volatility
-- Seasonality
-- Geographic variation
-
----
-
-## 6.8 Energy & Electricity
-
-Where reliable historical information is available, the platform should support analysis of:
-
-- Electricity tariffs
-- Cost per kWh
-- Tariff categories
-- Historical tariff changes
-- Selected energy-cost indicators
-
-The exact analytical scope will depend on the results of the Data Source Assessment.
+- Precio promedio
+- Precio mediano
+- Precio mínimo
+- Precio máximo
+- Variación mensual
+- Variación interanual
+- Variación acumulada del año
+- Volatilidad del precio
+- Estacionalidad
+- Diferencias geográficas de precios
 
 ---
 
-## 6.9 Housing & Rental Market
+## 6.7 Productos agrícolas
 
-Housing and rental information may be incorporated as a future analytical domain.
+La plataforma debe evaluar la disponibilidad de información de precios agrícolas.
 
-Potential attributes include:
+Los productos potenciales incluyen:
 
-- Rental price
-- Property type
-- Bedrooms
-- Bathrooms
-- Municipality
+- Arroz
+- Plátanos
+- Guineos
+- Pollo
+- Huevos
+- Habichuelas
+- Papas
+- Tomates
+- Cebollas
+- Ajo
+- Otros productos relevantes
+
+El análisis potencial incluye:
+
+- Tendencias históricas de precios
+- Variaciones mensuales
+- Variaciones anuales
+- Volatilidad
+- Estacionalidad
+- Variación geográfica
+
+---
+
+## 6.8 Energía y electricidad
+
+Donde exista información histórica confiable, la plataforma debe permitir analizar:
+
+- Tarifas eléctricas
+- Costo por kWh
+- Categorías tarifarias
+- Cambios históricos de tarifas
+- Indicadores seleccionados de costo energético
+
+El alcance analítico exacto dependerá de los resultados de la evaluación de fuentes de datos.
+
+---
+
+## 6.9 Mercado de vivienda y alquileres
+
+La información de vivienda y alquileres podrá incorporarse como un dominio analítico futuro.
+
+Los atributos potenciales incluyen:
+
+- Precio del alquiler
+- Tipo de propiedad
+- Habitaciones
+- Baños
+- Municipio
 - Sector
-- Geographic area
-- Observation date
+- Área geográfica
+- Fecha de observación
 
-Housing functionality will only be implemented when a legally and technically appropriate source is identified.
-
----
-
-# 7. Key Business Questions
-
-The platform should help answer questions including:
-
-## Inflation
-
-- How is inflation evolving in the Dominican Republic?
-- What is the monthly inflation rate?
-- What is the year-over-year inflation rate?
-- Which expenditure groups are experiencing the greatest price changes?
-- How has core inflation evolved?
-
-## Foreign Exchange
-
-- How has USD/DOP evolved?
-- Is the Dominican peso appreciating or depreciating?
-- What are the short-term exchange-rate trends?
-- What are the long-term exchange-rate trends?
-- How do exchange-rate movements compare with inflation?
-
-## Monetary Policy
-
-- How has the Monetary Policy Rate evolved?
-- How many basis points has the rate changed?
-- How does monetary policy compare with inflation?
-- How has the real policy-rate proxy evolved?
-
-## Fuel & Oil
-
-- How have Dominican fuel prices changed?
-- Which fuel has experienced the greatest percentage increase?
-- How do Dominican fuel prices compare with WTI?
-- How do Dominican fuel prices compare with Brent?
-- Is there evidence of lagged relationships between international oil prices and local fuel prices?
-- How does USD/DOP interact with international oil and domestic fuel prices?
-
-## Consumer Products
-
-- Which consumer products have increased most in price?
-- Which products have decreased?
-- Which products are most volatile?
-- Which products exhibit seasonal patterns?
-- Which geographic areas have higher prices?
-
-## Agricultural Products
-
-- Which agricultural products have increased most?
-- Which products are most volatile?
-- Which products exhibit seasonality?
-- How do prices differ geographically?
-
-## Cost of Living
-
-- How is the overall cost-of-living environment changing?
-- Which categories are contributing most to household cost pressures?
-- How are food, fuel, electricity, FX, inflation, and housing indicators evolving together?
+La funcionalidad de vivienda solo se implementará cuando se identifique una fuente legal y técnicamente adecuada.
 
 ---
 
-# 8. High-Level KPIs
+# 7. Preguntas de negocio clave
 
-Detailed KPI definitions are maintained in the project's **Business Questions & KPI Catalog**.
+La plataforma debe ayudar a responder preguntas como:
 
-High-level KPI categories include:
+## Inflación
 
-## Inflation KPIs
+- ¿Cómo evoluciona la inflación en la República Dominicana?
+- ¿Cuál es la tasa de inflación mensual?
+- ¿Cuál es la tasa de inflación interanual?
+- ¿Qué grupos de gasto experimentan los mayores cambios de precios?
+- ¿Cómo ha evolucionado la inflación subyacente?
 
-- CPI Index
-- Monthly Inflation %
-- YoY Inflation %
-- YTD Inflation %
-- Core Inflation %
-- Inflation by Expenditure Group
+## Tipo de cambio
 
-## Foreign Exchange KPIs
+- ¿Cómo ha evolucionado el USD/DOP?
+- ¿El peso dominicano se está apreciando o depreciando?
+- ¿Cuáles son las tendencias del tipo de cambio a corto plazo?
+- ¿Cuáles son las tendencias del tipo de cambio a largo plazo?
+- ¿Cómo se comparan los movimientos del tipo de cambio con la inflación?
 
-- USD/DOP Buy Rate
-- USD/DOP Sell Rate
-- Daily FX Change %
-- MoM FX Change %
-- YoY FX Change %
-- YTD FX Change %
-- Moving Average
-- 52-Week High
-- 52-Week Low
+## Política monetaria
 
-## Monetary KPIs
+- ¿Cómo ha evolucionado la tasa de política monetaria?
+- ¿Cuántos puntos básicos ha cambiado la tasa?
+- ¿Cómo se compara la política monetaria con la inflación?
+- ¿Cómo ha evolucionado la aproximación de la tasa de política real?
 
-- Monetary Policy Rate
-- Policy Rate Change
-- Policy Rate YTD Change
-- Inflation–Policy Rate Spread
-- Real Policy Rate Proxy
+## Combustibles y petróleo
 
-## Fuel KPIs
+- ¿Cómo han cambiado los precios de los combustibles dominicanos?
+- ¿Qué combustible ha tenido el mayor aumento porcentual?
+- ¿Cómo se comparan los precios de los combustibles dominicanos con el WTI?
+- ¿Cómo se comparan los precios de los combustibles dominicanos con el Brent?
+- ¿Hay evidencia de relaciones con rezago entre los precios internacionales del petróleo y los precios locales de combustibles?
+- ¿Cómo interactúa el USD/DOP con el petróleo internacional y los precios locales de combustibles?
 
-- Current Fuel Price
-- Weekly Price Change
-- Weekly Price Change %
-- Monthly Price Change %
-- YoY Price Change %
-- YTD Price Change %
-- Moving Averages
-- 52-Week High / Low
-- Fuel Price Volatility
+## Productos de consumo
 
-## Oil KPIs
+- ¿Qué productos de consumo han subido más de precio?
+- ¿Qué productos han bajado?
+- ¿Qué productos son más volátiles?
+- ¿Qué productos muestran patrones estacionales?
+- ¿Qué zonas geográficas tienen precios más altos?
 
-- WTI Price
-- Brent Price
-- Weekly Change %
-- Monthly Change %
-- Moving Averages
+## Productos agrícolas
 
-## Consumer & Agricultural KPIs
+- ¿Qué productos agrícolas han subido más?
+- ¿Qué productos son más volátiles?
+- ¿Qué productos muestran estacionalidad?
+- ¿Cómo difieren los precios geográficamente?
 
-- Average Price
-- Median Price
-- Minimum Price
-- Maximum Price
-- MoM Price Change %
-- YoY Price Change %
-- YTD Price Change %
-- Price Volatility
-- Regional Price Difference %
-- Seasonal Indicators
+## Costo de vida
+
+- ¿Cómo está cambiando el entorno general del costo de vida?
+- ¿Qué categorías contribuyen más a las presiones sobre los costos de los hogares?
+- ¿Cómo evolucionan en conjunto los indicadores de alimentos, combustibles, electricidad, tipo de cambio, inflación y vivienda?
 
 ---
 
-# 9. Functional Requirements
+# 8. KPI de alto nivel
 
-## FR-01 — Multi-Source Data Ingestion
+Las definiciones detalladas de los KPI se mantienen en el **Catálogo de preguntas de negocio y KPI** del proyecto.
 
-The system shall support ingestion from multiple approved data sources.
+Las categorías de KPI de alto nivel incluyen:
 
-Potential formats include:
+## KPI de inflación
 
-- APIs
+- Índice IPC
+- Inflación mensual %
+- Inflación interanual %
+- Inflación acumulada del año %
+- Inflación subyacente %
+- Inflación por grupo de gasto
+
+## KPI de tipo de cambio
+
+- Tasa de compra USD/DOP
+- Tasa de venta USD/DOP
+- Variación diaria del tipo de cambio %
+- Variación mensual del tipo de cambio %
+- Variación interanual del tipo de cambio %
+- Variación acumulada del año del tipo de cambio %
+- Media móvil
+- Máximo de 52 semanas
+- Mínimo de 52 semanas
+
+## KPI monetarios
+
+- Tasa de política monetaria
+- Cambio en la tasa de política
+- Cambio acumulado del año de la tasa de política
+- Diferencial entre inflación y tasa de política
+- Aproximación de la tasa de política real
+
+## KPI de combustibles
+
+- Precio actual del combustible
+- Variación semanal del precio
+- Variación semanal del precio %
+- Variación mensual del precio %
+- Variación interanual del precio %
+- Variación acumulada del año del precio %
+- Medias móviles
+- Máximo / mínimo de 52 semanas
+- Volatilidad del precio del combustible
+
+## KPI del petróleo
+
+- Precio del WTI
+- Precio del Brent
+- Variación semanal %
+- Variación mensual %
+- Medias móviles
+
+## KPI de productos de consumo y agrícolas
+
+- Precio promedio
+- Precio mediano
+- Precio mínimo
+- Precio máximo
+- Variación mensual del precio %
+- Variación interanual del precio %
+- Variación acumulada del año del precio %
+- Volatilidad del precio
+- Diferencia regional de precio %
+- Indicadores estacionales
+
+---
+
+# 9. Requerimientos funcionales
+
+## FR-01 — Ingesta de datos de múltiples fuentes
+
+El sistema debe soportar la ingesta desde varias fuentes de datos aprobadas.
+
+Los formatos potenciales incluyen:
+
+- API
 - CSV
 - Excel
 - JSON
-- Structured files
-- Approved web-access methods
+- Archivos estructurados
+- Métodos de acceso web aprobados
 
 ---
 
-## FR-02 — Historical Data Preservation
+## FR-02 — Preservación de datos históricos
 
-The system shall preserve historical observations required for trend analysis and reproducibility.
+El sistema debe preservar las observaciones históricas necesarias para el análisis de tendencias y la reproducibilidad.
 
-Raw historical information should be retained where technically and legally appropriate.
-
----
-
-## FR-03 — Medallion Architecture
-
-The platform shall organize data using:
-
-- Bronze
-- Silver
-- Gold
-
-Each layer shall have a clearly defined responsibility.
+La información histórica cruda debe conservarse donde sea técnica y legalmente apropiado.
 
 ---
 
-## FR-04 — Data Standardization
+## FR-03 — Arquitectura Medallion
 
-The system shall standardize relevant:
+La plataforma debe organizar los datos en:
 
-- Dates
-- Numeric formats
-- Units
-- Product names
-- Categories
-- Geographic values
-- Currency values
-- Source identifiers
+- Bronce
+- Plata
+- Oro
+
+Cada capa debe tener una responsabilidad claramente definida.
 
 ---
 
-## FR-05 — Data Quality Validation
+## FR-04 — Estandarización de datos
 
-The platform shall implement data-quality controls.
+El sistema debe estandarizar, según corresponda:
 
-Potential validations include:
-
-- Schema validation
-- Null checks
-- Duplicate detection
-- Range validation
-- Completeness checks
-- Referential validation
-- Freshness validation
-
----
-
-## FR-06 — Incremental Processing
-
-Where supported by the source, pipelines should process only new or changed information rather than repeatedly processing the complete historical dataset.
+- Fechas
+- Formatos numéricos
+- Unidades
+- Nombres de productos
+- Categorías
+- Valores geográficos
+- Valores de moneda
+- Identificadores de fuente
 
 ---
 
-## FR-07 — Pipeline Orchestration
+## FR-05 — Validación de calidad de datos
 
-Recurring pipelines shall be orchestrated through Databricks Workflows or the selected Databricks orchestration capability.
+La plataforma debe implementar controles de calidad de datos.
 
----
+Las validaciones potenciales incluyen:
 
-## FR-08 — Error Handling
-
-The system shall provide mechanisms to identify pipeline failures.
-
-Where appropriate, the solution should support:
-
-- Error logging
-- Retry logic
-- Failure status
-- Audit records
+- Validación del esquema
+- Verificación de nulos
+- Detección de duplicados
+- Validación de rangos
+- Verificaciones de completitud
+- Validación referencial
+- Validación de frescura
 
 ---
 
-## FR-09 — Analytical Data Layer
+## FR-06 — Procesamiento incremental
 
-The system shall create curated datasets designed for analytical consumption.
-
-These datasets should support:
-
-- KPI calculation
-- Historical analysis
-- Dashboard filtering
-- Cross-domain analysis
+Donde la fuente lo permita, los pipelines deben procesar solo la información nueva o modificada en lugar de reprocesar repetidamente todo el conjunto histórico.
 
 ---
 
-## FR-10 — Databricks SQL Analytics
+## FR-07 — Orquestación de pipelines
 
-Curated datasets shall be accessible for analytical querying using Databricks SQL.
+Los pipelines recurrentes se orquestarán mediante Databricks Workflows o la capacidad de orquestación de Databricks que se seleccione.
 
 ---
 
-## FR-11 — Dashboarding
+## FR-08 — Manejo de errores
 
-The platform shall provide analytical outputs through:
+El sistema debe ofrecer mecanismos para identificar fallos en los pipelines.
 
-- Databricks dashboards
+Donde corresponda, la solución debe soportar:
+
+- Registro de errores
+- Lógica de reintentos
+- Estado de fallo
+- Registros de auditoría
+
+---
+
+## FR-09 — Capa de datos analítica
+
+El sistema debe crear conjuntos de datos curados diseñados para el consumo analítico.
+
+Estos conjuntos deben soportar:
+
+- El cálculo de KPI
+- El análisis histórico
+- El filtrado en paneles
+- El análisis entre dominios
+
+---
+
+## FR-10 — Analítica con Databricks SQL
+
+Los conjuntos de datos curados deben ser accesibles para consultas analíticas con Databricks SQL.
+
+---
+
+## FR-11 — Paneles
+
+La plataforma debe ofrecer resultados analíticos mediante:
+
+- Paneles de Databricks
 - Power BI
 
 ---
 
-## FR-12 — Documentation & Traceability
+## FR-12 — Documentación y trazabilidad
 
-The project shall maintain documentation connecting:
+El proyecto debe mantener documentación que conecte:
 
-**Business Requirement → Business Question → KPI → Source Data → Transformation → Gold Dataset → Dashboard**
-
----
-
-# 10. Non-Functional Requirements
-
-## 10.1 Data Quality
-
-Analytical datasets should meet defined quality expectations for:
-
-- Accuracy
-- Completeness
-- Consistency
-- Validity
-- Uniqueness
-- Timeliness
+**Requerimiento de negocio → Pregunta de negocio → KPI → Datos de origen → Transformación → Conjunto de datos Oro → Panel**
 
 ---
 
-## 10.2 Reliability
+# 10. Requerimientos no funcionales
 
-Pipelines should execute consistently according to their expected schedule.
+## 10.1 Calidad de datos
 
-Failures should be identifiable and traceable.
+Los conjuntos de datos analíticos deben cumplir expectativas de calidad definidas en:
 
----
-
-## 10.3 Scalability
-
-The architecture should allow additional:
-
-- Data sources
-- Indicators
-- Products
-- Geographic dimensions
-- Historical observations
-
-without requiring a complete redesign.
+- Exactitud
+- Completitud
+- Consistencia
+- Validez
+- Unicidad
+- Oportunidad
 
 ---
 
-## 10.4 Maintainability
+## 10.2 Confiabilidad
 
-The solution should use:
+Los pipelines deben ejecutarse de forma consistente según el horario esperado.
 
-- Clear naming conventions
-- Modular transformations
-- Documented logic
-- Reusable code where appropriate
-- Separated configuration and business logic where practical
+Los fallos deben poder identificarse y rastrearse.
 
 ---
 
-## 10.5 Traceability
+## 10.3 Escalabilidad
 
-Analytical outputs should be traceable to their original source and transformation logic.
+La arquitectura debe permitir agregar más:
 
----
+- Fuentes de datos
+- Indicadores
+- Productos
+- Dimensiones geográficas
+- Observaciones históricas
 
-## 10.6 Performance
-
-Gold analytical datasets should be structured to support efficient dashboard and analytical queries.
-
----
-
-## 10.7 Reproducibility
-
-The project repository should contain sufficient documentation and implementation artifacts to explain and reproduce the principal components of the solution.
+sin necesidad de un rediseño completo.
 
 ---
 
-# 11. Data Refresh Requirements
+## 10.4 Mantenibilidad
 
-Different domains will require different refresh schedules.
+La solución debe usar:
 
-Initial expected frequencies include:
+- Convenciones de nombres claras
+- Transformaciones modulares
+- Lógica documentada
+- Código reutilizable donde corresponda
+- Configuración separada de la lógica de negocio donde sea práctico
 
-| Domain | Expected Frequency |
+---
+
+## 10.5 Trazabilidad
+
+Los resultados analíticos deben poder rastrearse hasta su fuente original y su lógica de transformación.
+
+---
+
+## 10.6 Rendimiento
+
+Los conjuntos de datos analíticos de Oro deben estructurarse para soportar consultas eficientes desde paneles y análisis.
+
+---
+
+## 10.7 Reproducibilidad
+
+El repositorio del proyecto debe contener documentación y artefactos de implementación suficientes para explicar y reproducir los componentes principales de la solución.
+
+---
+
+# 11. Requerimientos de actualización de datos
+
+Los distintos dominios requerirán distintos calendarios de actualización.
+
+Las frecuencias iniciales esperadas incluyen:
+
+| Dominio | Frecuencia esperada |
 |---|---|
-| Foreign Exchange | Daily |
-| International Oil | Daily |
-| Fuel Prices | Weekly |
-| Inflation / CPI | Monthly |
-| Monetary Policy | Event-based / Monthly |
-| Consumer Products | Source-dependent |
-| Agricultural Products | Source-dependent |
-| Electricity | Source-dependent |
-| Housing | Source-dependent |
+| Tipo de cambio | Diaria |
+| Petróleo internacional | Diaria |
+| Precios de combustibles | Semanal |
+| Inflación / IPC | Mensual |
+| Política monetaria | Por evento / mensual |
+| Productos de consumo | Según la fuente |
+| Productos agrícolas | Según la fuente |
+| Electricidad | Según la fuente |
+| Vivienda | Según la fuente |
 
-These frequencies are preliminary and must be validated during the **Data Source Assessment**.
+Estas frecuencias son preliminares y deben validarse durante la **evaluación de fuentes de datos**.
 
-The overall orchestration framework may execute daily while determining whether new data is available for each source.
+El marco de orquestación general podría ejecutarse a diario y determinar si hay datos nuevos para cada fuente.
 
 ---
 
-# 12. High-Level Deliverables
+# 12. Entregables de alto nivel
 
-The project is expected to produce:
+Se espera que el proyecto produzca:
 
-### Business Documentation
+### Documentación de negocio
 
-- Business Requirements Document
-- Project Charter
-- Business Questions & KPI Catalog
-- Data Source Assessment
+- Documento de requerimientos de negocio
+- Acta del proyecto
+- Preguntas de negocio y catálogo de KPI
+- Evaluación de fuentes de datos
 
-### Data Documentation
+### Documentación de datos
 
-- Data Dictionary
-- Source-to-Target Mapping
-- Data Quality Rules
-- Data Contracts where appropriate
+- Diccionario de datos
+- Mapeo origen-destino
+- Reglas de calidad de datos
+- Contratos de datos donde corresponda
 
-### Architecture
+### Arquitectura
 
-- Solution Architecture
-- Medallion Architecture
-- Data Flow Diagram
-- Logical Data Model
-- Physical Data Model
+- Arquitectura de la solución
+- Arquitectura Medallion
+- Diagrama de flujo de datos
+- Modelo de datos lógico
+- Modelo de datos físico
 
-### Engineering
+### Ingeniería
 
-- Databricks environment
-- Bronze Layer
-- Silver Layer
-- Gold Layer
-- Metadata / audit framework
-- Data-quality framework
+- Entorno de Databricks
+- Capa Bronce
+- Capa Plata
+- Capa Oro
+- Marco de metadatos y auditoría
+- Marco de calidad de datos
 - Databricks Workflows
 
-### Analytics
+### Analítica
 
-- Databricks SQL analytical layer
-- Databricks dashboard
-- Power BI dashboard
-- Economic analysis
+- Capa analítica con Databricks SQL
+- Panel de Databricks
+- Panel de Power BI
+- Análisis económico
 
-### Portfolio
+### Portafolio
 
-- GitHub repository
-- Technical README
-- Architecture diagrams
-- LinkedIn project series
-- YouTube project walkthrough
-- Final case study
-
----
-
-# 13. Project Scope
-
-## 13.1 In Scope
-
-The MVP is expected to evaluate and, where feasible, integrate:
-
-- Inflation / CPI
-- Foreign exchange
-- Monetary policy
-- Fuel prices
-- International oil prices
-- Consumer / basic basket prices
-- Agricultural prices
-
-Energy/electricity may be incorporated based on source feasibility.
-
-The platform will include:
-
-- Historical data
-- Data ingestion
-- Data transformation
-- Data quality
-- Analytical modeling
-- KPI calculation
-- Orchestration
-- Databricks analytics
-- Power BI reporting
-- Documentation
+- Repositorio de GitHub
+- README técnico
+- Diagramas de arquitectura
+- Serie de publicaciones del proyecto en LinkedIn
+- Recorrido del proyecto en YouTube
+- Caso de estudio final
 
 ---
 
-## 13.2 Out of Scope
+# 13. Alcance del proyecto
 
-The initial MVP excludes:
+## 13.1 Dentro del alcance
 
-- Automated investment recommendations
-- Trading recommendations
-- Individual financial advice
-- Credit-risk scoring
-- Personal banking information
-- High-frequency market trading data
-- Real-time streaming unless later justified
-- Unauthorized web scraping
-- Production financial forecasting
-- Enterprise-scale deployment
-- Machine-learning forecasting
+Se espera que el MVP evalúe y, donde sea factible, integre:
 
-Housing and rental analytics may initially remain outside the MVP until an appropriate source is validated.
+- Inflación / IPC
+- Tipo de cambio
+- Política monetaria
+- Precios de combustibles
+- Precios internacionales del petróleo
+- Precios de la canasta básica / de consumo
+- Precios agrícolas
 
----
+La energía y electricidad podrá incorporarse según la factibilidad de las fuentes.
 
-# 14. Assumptions
+La plataforma incluirá:
 
-The project assumes that:
-
-- Relevant public economic datasets are available.
-- Selected historical datasets can be accessed.
-- Sources permit the intended access method.
-- Databricks resources required for development are available.
-- Different datasets will have different update frequencies.
-- Some sources may not provide APIs.
-- Batch processing will be sufficient for the MVP.
-- Requirements may change after source assessment.
-- Certain domains may be postponed when data quality or accessibility is insufficient.
+- Datos históricos
+- Ingesta de datos
+- Transformación de datos
+- Calidad de datos
+- Modelado analítico
+- Cálculo de KPI
+- Orquestación
+- Analítica en Databricks
+- Informes en Power BI
+- Documentación
 
 ---
 
-# 15. Constraints
+## 13.2 Fuera del alcance
 
-Potential constraints include:
+El MVP inicial excluye:
 
-- Limited public APIs.
-- Excel-only publications.
-- PDF-based publications.
-- Changes to government websites.
-- Historical schema inconsistencies.
-- Missing historical observations.
-- Geographic granularity differences.
-- Measurement-unit differences.
-- Different publication frequencies.
-- Data-access restrictions.
-- Limited historical housing information.
-- Databricks environment and compute limitations.
-- Project implementation by a single developer.
+- Recomendaciones automatizadas de inversión
+- Recomendaciones de trading
+- Asesoría financiera individual
+- Calificación de riesgo crediticio
+- Información bancaria personal
+- Datos de trading de mercado de alta frecuencia
+- Streaming en tiempo real, salvo que luego se justifique
+- Extracción web (*web scraping*) no autorizada
+- Pronósticos financieros de producción
+- Despliegue a escala empresarial
+- Pronósticos con aprendizaje automático
 
----
-
-# 16. Success Criteria
-
-The project will be considered successful when:
-
-1. Relevant MVP data sources are identified and documented.
-
-2. Selected datasets are successfully ingested.
-
-3. Historical information is preserved.
-
-4. Bronze, Silver, and Gold layers are implemented.
-
-5. Data-quality rules are operational.
-
-6. Core economic KPIs are calculated consistently.
-
-7. Pipelines can execute according to defined schedules.
-
-8. Pipeline executions can be monitored or audited.
-
-9. Databricks SQL can query curated analytical datasets.
-
-10. A functional Databricks dashboard is available.
-
-11. A functional Power BI dashboard is available.
-
-12. Cross-domain economic analysis can be performed.
-
-13. Technical documentation is complete.
-
-14. Business documentation is complete.
-
-15. The complete solution is presented as a reproducible professional portfolio case study.
+La analítica de vivienda y alquileres puede quedar inicialmente fuera del MVP hasta que se valide una fuente apropiada.
 
 ---
 
-# 17. Project Phases
+# 14. Supuestos
 
-The project will be developed through the following phases:
+El proyecto supone que:
 
-| Phase | Description | Status |
+- Existen conjuntos de datos económicos públicos relevantes.
+- Se puede acceder a los conjuntos de datos históricos seleccionados.
+- Las fuentes permiten el método de acceso previsto.
+- Están disponibles los recursos de Databricks necesarios para el desarrollo.
+- Los distintos conjuntos de datos tendrán frecuencias de actualización diferentes.
+- Algunas fuentes pueden no ofrecer API.
+- El procesamiento por lotes será suficiente para el MVP.
+- Los requerimientos pueden cambiar después de la evaluación de fuentes.
+- Ciertos dominios pueden posponerse cuando la calidad o la accesibilidad de los datos sea insuficiente.
+
+---
+
+# 15. Restricciones
+
+Las restricciones potenciales incluyen:
+
+- API públicas limitadas.
+- Publicaciones solo en Excel.
+- Publicaciones en PDF.
+- Cambios en los sitios web del gobierno.
+- Inconsistencias históricas de esquema.
+- Observaciones históricas faltantes.
+- Diferencias en la granularidad geográfica.
+- Diferencias en las unidades de medida.
+- Diferentes frecuencias de publicación.
+- Restricciones de acceso a los datos.
+- Información histórica limitada de vivienda.
+- Limitaciones del entorno y del cómputo de Databricks.
+- Implementación del proyecto por un solo desarrollador.
+
+---
+
+# 16. Criterios de éxito
+
+El proyecto se considerará exitoso cuando:
+
+1. Las fuentes de datos relevantes del MVP estén identificadas y documentadas.
+
+2. Los conjuntos de datos seleccionados se ingieran con éxito.
+
+3. Se preserve la información histórica.
+
+4. Estén implementadas las capas Bronce, Plata y Oro.
+
+5. Las reglas de calidad de datos estén operativas.
+
+6. Los KPI económicos principales se calculen de forma consistente.
+
+7. Los pipelines puedan ejecutarse según los horarios definidos.
+
+8. Las ejecuciones de los pipelines puedan monitorearse o auditarse.
+
+9. Databricks SQL pueda consultar los conjuntos de datos analíticos curados.
+
+10. Exista un panel funcional de Databricks.
+
+11. Exista un panel funcional de Power BI.
+
+12. Se pueda realizar análisis económico entre dominios.
+
+13. La documentación técnica esté completa.
+
+14. La documentación de negocio esté completa.
+
+15. La solución completa se presente como un caso de estudio de portafolio profesional y reproducible.
+
+---
+
+# 17. Fases del proyecto
+
+El proyecto se desarrollará en las siguientes fases:
+
+| Fase | Descripción | Estado |
 |---|---|---|
-| **Phase 1** | Business Discovery | In Progress |
-| **Phase 2** | Data Discovery & Source Assessment | Planned |
-| **Phase 3** | Solution Architecture & Data Modeling | Planned |
-| **Phase 4** | Databricks Environment Setup | Planned |
-| **Phase 5** | Bronze Layer Development | Planned |
-| **Phase 6** | Silver Layer Development | Planned |
-| **Phase 7** | Gold Layer Development | Planned |
-| **Phase 8** | Data Quality & Orchestration | Planned |
-| **Phase 9** | Databricks SQL & Dashboard | Planned |
-| **Phase 10** | Power BI Development | Planned |
-| **Phase 11** | Testing & Validation | Planned |
-| **Phase 12** | Documentation & Portfolio Publication | Planned |
+| **Fase 1** | Descubrimiento de negocio | En curso |
+| **Fase 2** | Descubrimiento de datos y evaluación de fuentes | Planificada |
+| **Fase 3** | Arquitectura de la solución y modelado de datos | Planificada |
+| **Fase 4** | Configuración del entorno de Databricks | Planificada |
+| **Fase 5** | Desarrollo de la capa Bronce | Planificada |
+| **Fase 6** | Desarrollo de la capa Plata | Planificada |
+| **Fase 7** | Desarrollo de la capa Oro | Planificada |
+| **Fase 8** | Calidad de datos y orquestación | Planificada |
+| **Fase 9** | Databricks SQL y panel | Planificada |
+| **Fase 10** | Desarrollo en Power BI | Planificada |
+| **Fase 11** | Pruebas y validación | Planificada |
+| **Fase 12** | Documentación y publicación del portafolio | Planificada |
 
 ---
 
-# 18. Requirements Traceability
+# 18. Trazabilidad de requerimientos
 
-One of the core principles of the project is maintaining traceability from business need to final analytical output.
+Uno de los principios centrales del proyecto es mantener la trazabilidad desde la necesidad de negocio hasta el resultado analítico final.
 
-The intended traceability model is:
+El modelo de trazabilidad previsto es:
 
 ```text
-Business Problem
+Problema de negocio
        ↓
-Business Requirement
+Requerimiento de negocio
        ↓
-Business Question
+Pregunta de negocio
        ↓
 KPI
        ↓
-Required Data
+Datos requeridos
        ↓
-Source
+Fuente
        ↓
-Bronze
+Bronce
        ↓
-Silver
+Plata
        ↓
-Gold
+Oro
        ↓
-Dashboard
+Panel
        ↓
-Business Insight
+Hallazgo de negocio
 ```
 
-This approach will help ensure that technical components are implemented because they support a defined analytical or business requirement.
+Este enfoque ayudará a asegurar que los componentes técnicos se implementen porque apoyan un requerimiento analítico o de negocio definido.
 
 ---
 
-# 19. Document Approval
+# 19. Aprobación del documento
 
-| Attribute | Value |
+| Atributo | Valor |
 |---|---|
-| **Document** | Business Requirements Document |
-| **Version** | 1.0 |
-| **Status** | Draft |
-| **Project Owner** | Stanly Fernandez |
-| **Approval Status** | Pending Data Source Assessment |
+| **Documento** | Documento de requerimientos de negocio |
+| **Versión** | 1.0 |
+| **Estado** | Borrador |
+| **Responsable del proyecto** | Stanly Fernández |
+| **Estado de aprobación** | Pendiente de la evaluación de fuentes de datos |
 
-The BRD should remain in **Draft** status until the feasibility of the principal data requirements has been evaluated.
+El BRD debe permanecer en estado de **Borrador** hasta que se haya evaluado la factibilidad de los requerimientos de datos principales.
 
-Requirements may be modified if the Data Source Assessment identifies significant limitations in availability, historical coverage, granularity, licensing, or automation.
+Los requerimientos pueden modificarse si la evaluación de fuentes de datos identifica limitaciones significativas de disponibilidad, cobertura histórica, granularidad, licencias o automatización.
 
 ---
 
-# 20. Next Steps
+# 20. Próximos pasos
 
-Following the Business Requirements Document, the project documentation sequence is:
+Después del documento de requerimientos de negocio, la secuencia de documentación del proyecto es:
 
 ```text
-01 — Business Requirements Document      COMPLETE
+01 — Documento de requerimientos de negocio   COMPLETO
                  ↓
-02 — Project Charter                     COMPLETE
+02 — Acta del proyecto                         COMPLETO
                  ↓
-03 — Business Questions & KPI Catalog    IN PROGRESS
+03 — Preguntas de negocio y catálogo de KPI    EN CURSO
                  ↓
-04 — Data Source Assessment              NEXT
+04 — Evaluación de fuentes de datos            SIGUIENTE
                  ↓
-05 — Data Dictionary
+05 — Diccionario de datos
                  ↓
-06 — Source-to-Target Mapping
+06 — Mapeo origen-destino
                  ↓
-07 — Solution Architecture
+07 — Arquitectura de la solución
                  ↓
-08 — Data Model
+08 — Modelo de datos
                  ↓
-09 — Data Quality Rules & Data Contracts
+09 — Reglas de calidad y contratos de datos
                  ↓
-Databricks Implementation
+Implementación en Databricks
 ```
 
-Technical implementation should begin after the principal business requirements, KPIs, data sources, and architecture have been evaluated.
+La implementación técnica debe comenzar después de evaluar los requerimientos de negocio, los KPI, las fuentes de datos y la arquitectura principales.
 
 ---
 
-## Document History
+## Historial del documento
 
-| Version | Date | Description | Author |
+| Versión | Fecha | Descripción | Autor |
 |---|---|---|---|
-| **1.0** | September 2026 | Initial Business Requirements Document | Stanly Fernandez |
+| **1.0** | Septiembre de 2026 | Documento inicial de requerimientos de negocio | Stanly Fernández |
 
 ---
 
-## Related Project Documentation
+## Documentación relacionada del proyecto
 
-| Document | Status |
+| Documento | Estado |
 |---|---|
-| `01_Business_Requirements_Document` | Draft |
-| `02_Project_Charter` | Draft |
-| `03_Business_Questions_KPI_Catalog` | In Progress |
-| `04_Data_Source_Assessment` | Planned |
-| `05_Data_Dictionary` | Planned |
-| `06_Source_to_Target_Mapping` | Planned |
-| `07_Solution_Architecture` | Planned |
-| `08_Data_Model` | Planned |
-| `09_Data_Quality_Rules` | Planned |
+| `01_Business_Requirements_Document` | Borrador |
+| `02_Project_Charter` | Borrador |
+| `03_Business_Questions_KPI_Catalog` | En curso |
+| `04_Data_Source_Assessment` | Planificado |
+| `05_Data_Dictionary` | Planificado |
+| `06_Source_to_Target_Mapping` | Planificado |
+| `07_Solution_Architecture` | Planificado |
+| `08_Data_Model` | Planificado |
+| `09_Data_Quality_Rules` | Planificado |
 
 ---
 
-**RD Economic & Financial Intelligence Platform**  
-*End-to-End Data Engineering & Business Intelligence Portfolio Project*
+**Plataforma de Inteligencia Económica y Financiera de la República Dominicana** (*RD Economic & Financial Intelligence Platform*)  
+*Proyecto de portafolio de ingeniería de datos e inteligencia de negocios de punta a punta*
