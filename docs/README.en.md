@@ -27,35 +27,13 @@ The documentation follows the complete project lifecycle, from business discover
 | 13 | [Gold Layer](../src/gold/) | Complete — FX, INF, COL, FUEL, CON, ENE and AGR KPI families |
 | 14 | [Databricks Workflows](../resources/jobs/) | Complete — `rd_economic_medallion_pipeline` (26 tasks, 6 parallel chains, every Monday 07:07) and `rd_mem_electricity_weekly` (conditional) |
 | 15 | Monitoring & Data Quality | In progress — rule results logged per run, `quality.source_availability` for publisher outages, e-mail alerts on failure |
-| 16 | Databricks SQL Analytics | Planned |
+| 16 | [Databricks SQL Analytics](../sql/analytics/README.md) | Complete — 17 business questions solved in SQL, replicated in pandas and PySpark |
 | 17 | Databricks Dashboard | Planned |
 | 18 | [Power BI Dashboard](../powerbi/) | Complete — 7 pages: FX, Inflation, FX vs Inflation, Cost of Living, Fuel, Consumer Prices, Electricity |
 | 19 | Testing & Validation | In progress — every Gold KPI family reconciled with values published by the source institution |
 | 20 | Business Insights | In progress — data findings documented per source in this file |
 | 21 | Portfolio Publication | Complete — [live web platform (ES/EN)](https://stanly06.github.io/rd-intelligence/), [portfolio](https://stanly06.github.io/) and [full video walkthrough](https://youtu.be/-aDD3cYoCOU) |
 
----|---|---|
-| 01 | [Business Requirements Document](01_Business_Requirements_Document.md) | Complete |
-| 02 | [Project Charter](02_Project_Charter.md) | Complete |
-| 03 | [Business Questions & KPI Catalog](03_Business_Questions_KPI_Catalog.md) | Complete |
-| 04 | [Data Source Assessment](04_Data_Source_Assessment.md) | Complete |
-| 05 | Data Dictionary | Planned |
-| 06 | Source-to-Target Mapping | Planned |
-| 07 | Solution Architecture | Planned |
-| 08 | Logical & Physical Data Model | Planned |
-| 09 | Data Quality Rules & Data Contracts | Planned |
-| 10 | Databricks Environment Setup | In Progress — Initial infrastructure validated |
-| 11 | Bronze Layer | In Progress — BCRD, MICM and Pro Consumidor implemented in development |
-| 12 | Silver Layer | In Progress — BCRD, MICM and Pro Consumidor implemented in development |
-| 13 | Gold Layer | In Progress — FX, INF, COL, FUEL and CON KPIs implemented in development |
-| 14 | Databricks Workflows | In Progress — main Lakeflow Job (17 tasks, 5 parallel chains) + scheduled weekly electricity job |
-| 15 | Monitoring & Data Quality | Planned |
-| 16 | Databricks SQL Analytics | Planned |
-| 17 | Databricks Dashboard | Planned |
-| 18 | Power BI Dashboard | In Progress — report built (7 pages: FX, Inflation, FX vs Inflation, Cost of Living, Fuel, Consumer, Electricity) |
-| 19 | Testing & Validation | Planned |
-| 20 | Business Insights | Planned |
-| 21 | Portfolio Publication | Planned |
 
 ---
 
@@ -65,14 +43,14 @@ The documentation follows the complete project lifecycle, from business discover
 
 All six official sources run end to end (automatic download → Bronze → Silver → Gold) in one weekly Lakeflow Job, and the Gold layer feeds the bilingual web platform and the Power BI report. The project is now in operation: the weekly job keeps the data current, and the remaining work is the formal data documentation.
 
-**Last update:** November 2026
+**Last update:** December 2026
 
 **Next milestones:**
 
 - Write `05_Data_Dictionary`, `06_Source-to-Target_Mapping`, `08_Logical_Physical_Data_Model` and `09_Data_Quality_Rules` from the implemented notebooks and Unity Catalog metadata.
 - Obtain more Pro Consumidor history (only July–September 2026 is published), needed for YoY, YTD and volatility KPIs.
 - Define the methodology for AGR-006 (seasonal index).
-- Build the Databricks SQL analytics and dashboard (16–17).
+- Build the native Databricks AI/BI dashboard (17).
 
 ## Data Discovery & Profiling Results
 
@@ -590,7 +568,7 @@ The source-discovery sequence follows business priority and source readiness:
 03. BCRD — Monetary Policy Rate [pending source-file profiling]
 04. MICM — Dominican Fuel Prices [validated; pipelines implemented]
 05. Pro Consumidor — Consumer / Basic Basket Prices [validated for Jul–Sep 2026; pipelines implemented]
-06. Ministry of Agriculture — Agricultural Prices [preliminary profiling and reconciliation completed]
+06. Ministry of Agriculture — Agricultural Prices [validated; pipelines implemented]
 07. EIA — WTI / Brent external oil driver [pending]
 ```
 
@@ -828,10 +806,8 @@ Analytics
 The immediate priorities are:
 
 1. Obtain earlier Pro Consumidor reports to enable CON-006 to CON-008, and geographic detail for CON-009.
-2. Apply the same automatic-download pattern to the other sources where the publisher offers a stable URL or API (BCRD, MICM).
-3. Assess Ministry of Agriculture agricultural-price datasets.
-4. Profile the BCRD monetary policy rate source and verify incremental extraction options for BCRD data.
-5. Consolidate source schemas, candidate business keys, quality rules, methodology notes, and KPI traceability as inputs to `05_Data_Dictionary`.
+2. Profile the BCRD monetary policy rate source and the EIA WTI / Brent external driver, both still pending.
+3. Consolidate source schemas, candidate business keys, quality rules, methodology notes, and KPI traceability as inputs to `05_Data_Dictionary`.
 
 No dataset is **production approved** yet. Production approval requires the data dictionary, source-to-target mapping and solution architecture to be reviewed.
 
@@ -846,10 +822,10 @@ No dataset is **production approved** yet. Production approval requires the data
 ```text
 Business Discovery       ██████████  COMPLETE
 Source Assessment        ██████████  COMPLETE
-Data Profiling           ██████░░░░  IN PROGRESS (illustrative)
+Data Profiling           █████████░  COMPLETE for the 6 sources in operation (monetary policy and EIA pending)
 Data Modeling            ░░░░░░░░░░  PLANNED
-Databricks Engineering   ███████░░░  IN PROGRESS (BCRD, MICM, Pro Consumidor end to end + Job)
-Analytics & BI           ████░░░░░░  IN PROGRESS (Power BI report, 7 pages)
+Databricks Engineering   ██████████  COMPLETE (6 sources end to end + weekly Job)
+Analytics & BI           █████████░  COMPLETE (7-page Power BI, 17 SQL questions, ES/EN web); AI/BI dashboard pending
 ```
 
 ---
