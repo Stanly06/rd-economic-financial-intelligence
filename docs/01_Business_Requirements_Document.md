@@ -927,18 +927,20 @@ El proyecto se desarrollará en las siguientes fases:
 
 | Fase | Descripción | Estado |
 |---|---|---|
-| **Fase 1** | Descubrimiento de negocio | En curso |
-| **Fase 2** | Descubrimiento de datos y evaluación de fuentes | Planificada |
-| **Fase 3** | Arquitectura de la solución y modelado de datos | Planificada |
-| **Fase 4** | Configuración del entorno de Databricks | Planificada |
-| **Fase 5** | Desarrollo de la capa Bronce | Planificada |
-| **Fase 6** | Desarrollo de la capa Plata | Planificada |
-| **Fase 7** | Desarrollo de la capa Oro | Planificada |
-| **Fase 8** | Calidad de datos y orquestación | Planificada |
-| **Fase 9** | Databricks SQL y panel | Planificada |
-| **Fase 10** | Desarrollo en Power BI | Planificada |
-| **Fase 11** | Pruebas y validación | Planificada |
-| **Fase 12** | Documentación y publicación del portafolio | Planificada |
+| **Fase 1** | Descubrimiento de negocio | Completa |
+| **Fase 2** | Descubrimiento de datos y evaluación de fuentes | Completa |
+| **Fase 3** | Arquitectura de la solución y modelado de datos | En curso: arquitectura y ADR publicados; falta el modelo de datos formal |
+| **Fase 4** | Configuración del entorno de Databricks | Completa |
+| **Fase 5** | Desarrollo de la capa Bronce | Completa |
+| **Fase 6** | Desarrollo de la capa Plata | Completa |
+| **Fase 7** | Desarrollo de la capa Oro | Completa |
+| **Fase 8** | Calidad de datos y orquestación | En curso: Job semanal en operación y reglas de calidad activas; falta el documento formal |
+| **Fase 9** | Databricks SQL y panel | En curso: 17 preguntas en SQL completas; falta el panel nativo de Databricks |
+| **Fase 10** | Desarrollo en Power BI | Completa |
+| **Fase 11** | Pruebas y validación | En curso: KPI Oro conciliados con las fuentes oficiales |
+| **Fase 12** | Documentación y publicación del portafolio | En curso: plataforma web, portafolio y video publicados; documentación en español e inglés al día |
+
+> Estado actualizado en diciembre de 2026. El detalle por documento está en la [hoja de ruta](README.md).
 
 ---
 

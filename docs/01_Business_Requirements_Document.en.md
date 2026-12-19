@@ -925,18 +925,20 @@ The project will be developed through the following phases:
 
 | Phase | Description | Status |
 |---|---|---|
-| **Phase 1** | Business Discovery | In Progress |
-| **Phase 2** | Data Discovery & Source Assessment | Planned |
-| **Phase 3** | Solution Architecture & Data Modeling | Planned |
-| **Phase 4** | Databricks Environment Setup | Planned |
-| **Phase 5** | Bronze Layer Development | Planned |
-| **Phase 6** | Silver Layer Development | Planned |
-| **Phase 7** | Gold Layer Development | Planned |
-| **Phase 8** | Data Quality & Orchestration | Planned |
-| **Phase 9** | Databricks SQL & Dashboard | Planned |
-| **Phase 10** | Power BI Development | Planned |
-| **Phase 11** | Testing & Validation | Planned |
-| **Phase 12** | Documentation & Portfolio Publication | Planned |
+| **Phase 1** | Business Discovery | Complete |
+| **Phase 2** | Data Discovery & Source Assessment | Complete |
+| **Phase 3** | Solution Architecture & Data Modeling | In progress: architecture and ADR published; formal data model pending |
+| **Phase 4** | Databricks Environment Setup | Complete |
+| **Phase 5** | Bronze Layer Development | Complete |
+| **Phase 6** | Silver Layer Development | Complete |
+| **Phase 7** | Gold Layer Development | Complete |
+| **Phase 8** | Data Quality & Orchestration | In progress: weekly Job running and quality rules active; formal document pending |
+| **Phase 9** | Databricks SQL & Dashboard | In progress: 17 SQL questions complete; native Databricks dashboard pending |
+| **Phase 10** | Power BI Development | Complete |
+| **Phase 11** | Testing & Validation | In progress: Gold KPIs reconciled with official sources |
+| **Phase 12** | Documentation & Portfolio Publication | In progress: web platform, portfolio and video published; documentation in Spanish and English up to date |
+
+> Status updated in December 2026. Per-document detail is in the [roadmap](README.en.md).
 
 ---
 
