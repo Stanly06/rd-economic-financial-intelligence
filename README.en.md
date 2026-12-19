@@ -17,9 +17,9 @@
 <p align="center">
   <a href="https://stanly06.github.io/rd-intelligence/"><b>Web platform (ES/EN)</b></a> ·
   <a href="https://youtu.be/-aDD3cYoCOU"><b>Video</b></a> ·
-  <a href="docs/README.md"><b>Documentation</b></a> ·
+  <a href="docs/README.en.md"><b>Documentation</b></a> ·
   <a href="docs/05_Technical_Detail.en.md"><b>Technical detail</b></a> ·
-  <a href="powerbi/README.md"><b>Power BI</b></a> ·
+  <a href="powerbi/README.en.md"><b>Power BI</b></a> ·
   <a href="sql/analytics/README.md"><b>SQL analytics</b></a> (Spanish)
 </p>
 
@@ -91,7 +91,7 @@ The platform only includes Dominican data. International data is allowed only as
 
 | Folder | Contents |
 |---|---|
-| [`docs/`](docs/README.md) | Business requirements, charter, KPI catalog, source assessment, architecture and [technical detail](docs/05_Technical_Detail.en.md) |
+| [`docs/`](docs/README.en.md) | Business requirements, charter, KPI catalog, source assessment, architecture and [technical detail](docs/05_Technical_Detail.en.md) |
 | [`profiling/`](profiling/) | Data profiling per source: [MICM](profiling/micm/README.md), [Pro Consumidor](profiling/proconsumidor/README.md), [agriculture](profiling/agriculture/README.md) |
 | [`src/setup/`](src/setup/) | Unity Catalog catalog, schemas and Volumes |
 | [`src/bronze/`](src/bronze/) · [`src/silver/`](src/silver/) · [`src/gold/`](src/gold/) | Download and ingestion, validation and KPI notebooks, one chain per source |
@@ -99,8 +99,8 @@ The platform only includes Dominican data. International data is allowed only as
 | [`src/analytics/`](src/analytics/) | SQL and Python (pandas and PySpark) on the Gold tables, pandas exercises and a basic machine-learning model |
 | [`sql/analytics/`](sql/analytics/README.md) | Seventeen business questions solved in SQL (Spanish) |
 | [`resources/jobs/`](resources/jobs/) | Lakeflow Job definitions |
-| [`web/`](web/README.md) | Generator of the bilingual web platform |
-| [`powerbi/`](powerbi/README.md) | Model, DAX measures and design of the 7-page report |
+| [`web/`](web/README.en.md) | Generator of the bilingual web platform |
+| [`powerbi/`](powerbi/README.en.md) | Model, DAX measures and design of the 7-page report |
 
 ## How to explore it
 
