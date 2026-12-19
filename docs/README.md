@@ -29,7 +29,7 @@ La documentación sigue el ciclo de vida completo del proyecto: desde el descubr
 | 13 | [Capa Oro](../src/gold/) | Completa: familias de KPI FX, INF, COL, FUEL, CON, ENE y AGR |
 | 14 | [Workflows de Databricks](../resources/jobs/) | Completo: `rd_economic_medallion_pipeline` (26 tareas, 6 cadenas paralelas, cada lunes a las 7:07) y `rd_mem_electricity_weekly` (condicional) |
 | 15 | Monitoreo y calidad de datos | En curso: resultados de reglas registrados en cada ejecución, `quality.source_availability` para caídas de las fuentes y alertas por correo ante fallos |
-| 16 | Analítica con Databricks SQL | Planificado |
+| 16 | [Analítica con Databricks SQL](../sql/analytics/README.md) | Completa: 17 preguntas de negocio resueltas en SQL, replicadas en pandas y PySpark |
 | 17 | Panel de Databricks | Planificado |
 | 18 | [Panel de Power BI](../powerbi/) | Completo: 7 páginas (Tipo de cambio, Inflación, Tipo de cambio vs. inflación, Costo de vida, Combustibles, Precios al consumidor y Electricidad) |
 | 19 | Pruebas y validación | En curso: cada familia de KPI Oro está conciliada con los valores que publica la institución de origen |
@@ -44,14 +44,14 @@ La documentación sigue el ciclo de vida completo del proyecto: desde el descubr
 
 Las seis fuentes oficiales funcionan de punta a punta (descarga automática → Bronce → Plata → Oro) en un solo Job semanal de Lakeflow, y la capa Oro alimenta la plataforma web bilingüe y el informe de Power BI. El proyecto ya está en operación: el Job semanal mantiene los datos al día y el trabajo pendiente es la documentación formal de los datos.
 
-**Última actualización:** noviembre de 2026
+**Última actualización:** diciembre de 2026
 
 **Próximos hitos:**
 
 - Redactar `05_Data_Dictionary`, `06_Source-to-Target_Mapping`, `08_Logical_Physical_Data_Model` y `09_Data_Quality_Rules` a partir de los notebooks implementados y los metadatos de Unity Catalog.
 - Conseguir más historia de Pro Consumidor (solo está publicado de julio a septiembre de 2026), necesaria para los KPI interanuales, acumulados y de volatilidad.
 - Definir la metodología de AGR-006 (índice estacional).
-- Construir la analítica y el panel de Databricks SQL (16 y 17).
+- Construir el panel nativo de Databricks (AI/BI, 17).
 
 ## Resultados del descubrimiento y perfilado de datos
 
@@ -568,7 +568,7 @@ La secuencia de descubrimiento de fuentes sigue la prioridad de negocio y la pre
 03. BCRD: tasa de política monetaria [pendiente de perfilar el archivo de origen]
 04. MICM: precios de combustibles dominicanos [validado; pipelines implementados]
 05. Pro Consumidor: precios al consumidor / canasta básica [validado para jul–sep 2026; pipelines implementados]
-06. Ministerio de Agricultura: precios agrícolas [perfilado preliminar y conciliación completados]
+06. Ministerio de Agricultura: precios agrícolas [validado; pipelines implementados]
 07. EIA: factor externo del petróleo WTI / Brent [pendiente]
 ```
 
@@ -806,10 +806,8 @@ Analítica
 Las prioridades inmediatas son:
 
 1. Obtener informes anteriores de Pro Consumidor para habilitar CON-006 a CON-008, y detalle geográfico para CON-009.
-2. Aplicar el mismo patrón de descarga automática a las demás fuentes donde la institución ofrezca una URL estable o una API (BCRD, MICM).
-3. Evaluar los conjuntos de precios agrícolas del Ministerio de Agricultura.
-4. Perfilar la fuente de la tasa de política monetaria del BCRD y verificar las opciones de extracción incremental de los datos del BCRD.
-5. Consolidar esquemas de origen, claves de negocio candidatas, reglas de calidad, notas metodológicas y trazabilidad de KPI como insumos de `05_Data_Dictionary`.
+2. Perfilar la fuente de la tasa de política monetaria del BCRD y la del factor externo WTI / Brent (EIA), ambas pendientes.
+3. Consolidar esquemas de origen, claves de negocio candidatas, reglas de calidad, notas metodológicas y trazabilidad de KPI como insumos de `05_Data_Dictionary`.
 
 Ningún conjunto de datos está todavía **aprobado para producción**. La aprobación para producción requiere que se revisen el diccionario de datos, el mapeo origen-destino y la arquitectura de la solución.
 
@@ -824,10 +822,10 @@ Ningún conjunto de datos está todavía **aprobado para producción**. La aprob
 ```text
 Descubrimiento de negocio ██████████  COMPLETO
 Evaluación de fuentes     ██████████  COMPLETO
-Perfilado de datos        ██████░░░░  EN CURSO (ilustrativo)
+Perfilado de datos        █████████░  COMPLETO para las 6 fuentes en operación (política monetaria y EIA pendientes)
 Modelado de datos         ░░░░░░░░░░  PLANIFICADO
-Ingeniería en Databricks  ███████░░░  EN CURSO (BCRD, MICM, Pro Consumidor de punta a punta + Job)
-Analítica y BI            ████░░░░░░  EN CURSO (informe de Power BI, 7 páginas)
+Ingeniería en Databricks  ██████████  COMPLETO (6 fuentes de punta a punta + Job semanal)
+Analítica y BI            █████████░  COMPLETO (Power BI de 7 páginas, 17 preguntas en SQL, web ES/EN); falta el panel AI/BI
 ```
 
 ---
